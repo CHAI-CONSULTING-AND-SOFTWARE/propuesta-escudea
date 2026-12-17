@@ -5,19 +5,31 @@
   var zonas = ['todas', 'Distrito Nacional', 'Santo Domingo Oeste', 'Santo Domingo Este'];
   Z.innerHTML = zonas.map(function (z) { return '<button type="button" class="chip" aria-pressed="' + (z === zona) + '" data-z="' + z + '">' + (z === 'todas' ? 'Todas' : z) + '</button>'; }).join('');
   function km(a, b) { var R = 6371, r = Math.PI / 180, dl = (b.la - a.la) * r, dn = (b.lo - a.lo) * r; var h = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.la * r) * Math.cos(b.la * r) * Math.sin(dn / 2) * Math.sin(dn / 2); return 2 * R * Math.asin(Math.sqrt(h)); }
-  /* El mapa se carga cuando su contenedor ya tiene medidas reales, y se recarga si cambia el ancho. */
-  var box = M.parentNode, lastW = 0, lastB = null, rt;
-  function map(b, force) {
+  /* Mapa propio con teselas de OpenStreetMap: ocupa siempre todo su contenedor. */
+  var box = M, tilesEl = $('[data-tiles]', M), pinsEl = $('[data-pins]', M), zoom = 15, lastB = null, rt;
+  function wpx(la, lo, z) { var n = 256 * Math.pow(2, z), s = Math.sin(la * Math.PI / 180); return [(lo + 180) / 360 * n, (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]; }
+  function map(b) {
     lastB = b;
     var w = box.clientWidth, h = box.clientHeight;
     if (!w || !h) { requestAnimationFrame(function () { map(b); }); return; }
-    var dl = .012 * Math.max(.6, Math.min(1.4, w / 760)), dv = dl * h / w;
-    var src = 'https://www.openstreetmap.org/export/embed.html?bbox=' + (b.lo - dl).toFixed(5) + '%2C' + (b.la - dv).toFixed(5) + '%2C' + (b.lo + dl).toFixed(5) + '%2C' + (b.la + dv).toFixed(5) + '&layer=mapnik&marker=' + b.la + '%2C' + b.lo;
-    M.width = w; M.height = h; lastW = w;
-    if (force || M.getAttribute('src') !== src) M.setAttribute('src', src);
-    M.title = 'Mapa de Escudea ' + b.n;
+    var c = wpx(b.la, b.lo, zoom), x0 = c[0] - w / 2, y0 = c[1] - h / 2, html = '';
+    for (var tx = Math.floor(x0 / 256); tx <= Math.floor((x0 + w) / 256); tx++) for (var ty = Math.floor(y0 / 256); ty <= Math.floor((y0 + h) / 256); ty++) {
+      html += '<img src="https://tile.openstreetmap.org/' + zoom + '/' + tx + '/' + ty + '.png" alt="" width="256" height="256" style="left:' + Math.round(tx * 256 - x0) + 'px;top:' + Math.round(ty * 256 - y0) + 'px" referrerpolicy="strict-origin-when-cross-origin">';
+    }
+    tilesEl.innerHTML = html;
+    pinsEl.innerHTML = E.BR.map(function (o) {
+      var p = wpx(o.la, o.lo, zoom), x = p[0] - x0, y = p[1] - y0; if (x < -20 || y < -20 || x > w + 20 || y > h + 20) return '';
+      var on = o === b;
+      return '<button type="button" class="tm-pin' + (on ? ' on' : '') + '" style="left:' + Math.round(x) + 'px;top:' + Math.round(y) + 'px" data-pin="' + o.k + '" aria-label="Escudea ' + esc(o.n) + (on ? ' (seleccionada)' : '') + '">' + U.ico('pin') + (on ? '<span>' + esc(o.n) + '</span>' : '') + '</button>';
+    }).join('');
+    M.setAttribute('aria-label', 'Mapa: Escudea ' + b.n);
   }
-  addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (lastB && Math.abs(box.clientWidth - lastW) > 40) map(lastB, true); }, 300); });
+  M.addEventListener('click', function (e) {
+    var z = e.target.closest('[data-z]'), pin = e.target.closest('[data-pin]');
+    if (z) { zoom = Math.max(12, Math.min(18, zoom + (+z.dataset.z))); map(lastB); }
+    if (pin) { cur = E.BR.find(function (o) { return o.k === pin.dataset.pin; }); list(); show(); }
+  });
+  addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (lastB) map(lastB); }, 150); });
   function list() {
     var bs = E.BR.filter(function (b) { return zona === 'todas' || b.z === zona; });
     if (dist) bs.sort(function (a, b) { return dist[a.k] - dist[b.k]; });

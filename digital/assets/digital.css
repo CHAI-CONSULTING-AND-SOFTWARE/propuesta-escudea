@@ -1624,3 +1624,18 @@ h1 { font-size: clamp(30px, 4.6vw, 60px); }
 .btn-blue:hover { background: #1E5E99; }
 
 @media (max-width: 760px) { .has-tour.fam-app .tour-bar { bottom: 78px; } .has-tour.fam-app .appm { padding-bottom: 210px; } }
+
+/* mapa propio de sucursales */
+.tmap { position: relative; overflow: hidden; background: #E9EEF2; }
+.tm-tiles { position: absolute; inset: 0; }
+.tm-tiles img { position: absolute; width: 256px; height: 256px; max-width: none; user-select: none; }
+.tm-pins { position: absolute; inset: 0; }
+.tm-pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; border: 0; background: none; cursor: pointer; padding: 0; min-height: 0; color: #2F7FC8; }
+.tm-pin .ic { width: 30px; height: 30px; fill: #fff; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); }
+.tm-pin.on { color: var(--lime-dd); z-index: 2; }
+.tm-pin.on .ic { width: 44px; height: 44px; fill: var(--lime); }
+.tm-pin span { order: -1; margin-bottom: 2px; padding: 3px 8px; border-radius: 8px; background: #14344B; color: #fff; font: 800 12px var(--f-t); white-space: nowrap; }
+.tm-zoom { position: absolute; right: 10px; top: 10px; display: grid; gap: 4px; z-index: 3; }
+.tm-zoom button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid #D5DCE2; background: #fff; font: 800 20px var(--f-t); color: var(--ink); cursor: pointer; }
+.tm-attr { position: absolute; right: 0; bottom: 0; z-index: 3; padding: 2px 8px; background: rgba(255, 255, 255, .85); font-size: 11px; color: #3E5568; border-top-left-radius: 6px; }
+.pk-t td:not(:first-child), .pk-t th:not(:first-child) { text-align: center; } .pk-t tr.tot td { font-weight: 900; background: #EAF7CF; }
