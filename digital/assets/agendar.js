@@ -14,7 +14,7 @@
     { t: 'Para quién', d: 'Elige quién se va a vacunar.', ico: 'users', tipT: 'Estela te acompaña', tip: '¿Vas a vacunar a varias personas? Agenda una y en WhatsApp le cuentas al equipo quiénes vienen. Nosotros coordinamos el resto.',
       sum: function () { var s = etapa(); return s ? s.n + ' (' + s.a + ')' : 'Pendiente'; }, ok: function () { return !!st.para; }, err: 'Elige para quién es la cita.' },
     { t: 'Vacuna', d: 'Elige la vacuna o pide asesoría.', ico: 'syringe', tipT: 'Estamos aquí para ayudarte', tip: 'Si no sabes cuál vacuna toca, elige «Quiero asesoría». Una enfermera Manitos de Seda revisa el carnet y te orienta.',
-      sum: function () { return st.vac === 'asesoria' ? 'Asesoría' : st.vac || 'Pendiente'; }, ok: function () { return !!st.vac; }, err: 'Elige una vacuna o la opción de asesoría.' },
+      sum: function () { return st.vac === 'asesoria' ? 'Solicitud general (asesoría)' : st.vac || 'Pendiente'; }, ok: function () { return !!st.vac; }, err: 'Elige una vacuna o la opción de asesoría.' },
     { t: 'Sucursal o domicilio', d: 'Dinos dónde prefieres vacunarte.', ico: 'pin', tipT: 'Permítenos ayudarte a coordinar tu vacunación', tip: 'Para domicilio solo necesitamos el sector. La dirección completa la coordinas con el equipo por WhatsApp.',
       sum: function () { return st.modo === 'domicilio' ? 'A domicilio' + (st.sector ? ' · ' + st.sector : '') : branch() ? 'Sucursal ' + branch().n : 'Pendiente'; },
       ok: function () { return st.modo === 'domicilio' ? st.sector.trim().length > 1 : !!st.suc; }, err: function () { return st.modo === 'domicilio' ? 'Escribe tu sector o zona.' : 'Elige una sucursal o la opción a domicilio.'; } },
@@ -56,7 +56,7 @@
       var list = E.VAX.filter(function (v) { return !st.para || v.e.indexOf(st.para) > -1; });
       h = '<h3 id="g1">Vacunas para ' + esc(etapa() ? etapa().n.toLowerCase() : 'esta etapa') + '</h3><div class="opts" role="radiogroup" aria-labelledby="g1">' + list.map(function (v) {
         return opt('data-vac="' + esc(v.n) + '"', U.ico('syringe') + '<span><b>' + esc(v.n) + '</b><small>' + esc(v.b.join(', ')) + '</small></span>', st.vac === v.n);
-      }).join('') + opt('data-vac="asesoria"', U.ico('message') + '<span><b>Quiero asesoría</b><small>El personal de salud te orienta</small></span>', st.vac === 'asesoria') + '</div>' +
+      }).join('') + opt('data-vac="asesoria"', U.ico('message') + '<span><b>No sé cuál necesito</b><small>Solicitud general: el personal de salud te orienta</small></span>', st.vac === 'asesoria') + '</div>' +
         '<p class="note" style="margin-top:16px">' + U.ico('info') + esc(E.ETAPA_NOTE) + '</p>';
     } else if (cur === 2) {
       h = '<h3 id="g2a">¿Dónde prefieres vacunarte?</h3><div class="opts c2" role="radiogroup" aria-labelledby="g2a">' +
@@ -87,15 +87,16 @@
     var back = $('[data-back]'), next = $('[data-next]');
     back.style.visibility = cur ? 'visible' : 'hidden';
     $('[data-back-t]').textContent = cur ? 'Anterior: ' + STEPS[cur - 1].t : 'Anterior';
-    $('[data-next-t]').textContent = cur === 4 ? 'Confirmar por WhatsApp' : cur === 3 && !st.ars ? 'Omitir y continuar' : 'Continuar';
-    next.querySelector('use').setAttribute('href', cur === 4 ? '#i-whatsapp' : '#i-arrow-right');
+    $('[data-next-t]').textContent = cur === 4 ? 'Preparar solicitud' : cur === 3 && !st.ars ? 'Omitir y continuar' : 'Continuar';
+    next.querySelector('use').setAttribute('href', cur === 4 ? '#i-check' : '#i-arrow-right'); next.hidden = false;
+    $('[data-prog]').style.width = ((cur + 1) / 5 * 100) + '%'; $('[data-prog-t]').textContent = 'Paso ' + (cur + 1) + ' de 5';
     drawSteps();
     if (focus) $('[data-wz-t]').focus();
     var inp = $('#sector'); if (inp) inp.addEventListener('input', function () { st.sector = inp.value; drawSteps(); });
   }
   body.addEventListener('click', function (e) {
     var b = e.target.closest('[role="radio"],[data-go]'); if (!b) return;
-    if (b.dataset.go) { cur = +b.dataset.go; return render(true); }
+    if (b.dataset.go) { done = false; cur = +b.dataset.go; return render(true); }
     if (b.dataset.para) { if (st.para !== b.dataset.para) { st.para = b.dataset.para; var v = E.VAX.find(function (x) { return x.n === st.vac; }); if (v && v.e.indexOf(st.para) < 0) st.vac = null; } }
     if (b.dataset.vac) st.vac = b.dataset.vac;
     if (b.dataset.modo) { st.modo = b.dataset.modo; render(); var f = st.modo === 'domicilio' ? $('#sector') : $('[data-suc]'); if (f && !e.detail) {} return; }
@@ -106,7 +107,8 @@
     errEl.textContent = ''; drawSteps();
   });
   ol.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b && !b.disabled) { cur = +b.dataset.go; render(true); } });
-  $('[data-back]').addEventListener('click', function () { if (cur) { cur--; render(true); } });
+  var done = false;
+  $('[data-back]').addEventListener('click', function () { if (done) { done = false; return render(true); } if (cur) { cur--; render(true); } });
   $('[data-next]').addEventListener('click', function () {
     var s = STEPS[cur];
     if (!s.ok()) { errEl.textContent = typeof s.err === 'function' ? s.err() : s.err; var f = $('#sector') || $('[role="radio"]', body); if (f) f.focus(); return; }
@@ -117,7 +119,15 @@
       '\nDónde: ' + (st.modo === 'domicilio' ? 'a domicilio, sector ' + st.sector.trim() : 'sucursal ' + b.n) +
       (st.ars && st.ars !== 'sin' ? '\nARS: ' + st.ars + ' (quisiera validar la cobertura)' : st.ars === 'sin' ? '\nPago sin ARS' : '') +
       (st.pref ? '\nHorario preferido: ' + st.pref.toLowerCase() : '');
-    window.open(E.wa(msg), '_blank', 'noopener');
+    var sumHtml = $('.sum', body) ? $('.sum', body).outerHTML : '';
+    body.innerHTML = '<div class="req-ok">' + U.ico('check-circle') + '<div><b>Tu solicitud está lista</b><span>Esto es una <strong>solicitud de cita</strong>, todavía no es una cita confirmada. Escudea revisa la disponibilidad y te confirma el día y la hora.</span></div></div>' + sumHtml.replace(/<button[^>]*data-go[^>]*>.*?<\/button>/g, '') +
+      '<div class="req-ac"><button type="button" class="btn btn-lime" data-send>' + U.ico('whatsapp') + 'Enviar a Escudea por WhatsApp</button><a class="btn btn-line" href="' + U.D + 'mensajes/?m=confirma">' + U.ico('eye') + 'Ver la confirmación simulada</a><button type="button" class="btn btn-ghost" data-go="0">' + U.ico('arrow-left') + 'Editar respuestas</button></div>' +
+      '<p class="note">' + U.ico('info') + 'El botón de WhatsApp abre la conversación real de Escudea con el mensaje listo; solo se envía si tú lo envías. Demostración: no se guarda nada.</p>';
+    $('[data-wz-t]').textContent = 'Solicitud preparada'; $('[data-wz-d]').textContent = 'Revisa y elige cómo enviarla.';
+    $('[data-next]').hidden = true; $('[data-back]').style.visibility = 'visible'; $('[data-back-t]').textContent = 'Volver al resumen';
+    $('[data-prog-t]').textContent = 'Solicitud lista'; done = true;
+    $('[data-send]').addEventListener('click', function () { window.open(E.wa(msg), '_blank', 'noopener'); });
+    $('[data-wz-t]').focus();
   });
   // abre en el primer paso pendiente si vino con datos
   for (var i = 0; i < 3; i++) { if (!STEPS[i].ok()) break; }

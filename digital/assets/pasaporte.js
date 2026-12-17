@@ -2,7 +2,7 @@
   var E = ESC, U = UI, $ = U.$, $$ = U.$$, esc = U.esc;
   var cur = E.FAM.find(function (m) { return m.k === U.qp.get('m'); }) || E.FAM[0];
   var L = $('[data-pp-list]');
-  function status(m) { return m.prox.en ? '<span class="pill" style="font-size:11px">' + U.ico('calendar') + 'Refuerzo pendiente</span>' : '<span class="pill gray" style="font-size:11px">Sin dosis programadas</span>'; }
+  function status(m) { return m.prox ? '<span class="pill" style="font-size:11px">' + U.ico('calendar') + 'Refuerzo pendiente</span>' : '<span class="pill gray" style="font-size:11px">Sin dosis programadas</span>'; }
   function qr(seed) {
     var c = document.createElement('canvas'), n = 25; c.width = c.height = n; var x = c.getContext('2d'), s = seed;
     x.fillStyle = '#fff'; x.fillRect(0, 0, n, n); x.fillStyle = '#14344B';
@@ -14,7 +14,7 @@
     L.innerHTML = E.FAM.map(function (m) {
       return '<button type="button" class="pp-m" aria-pressed="' + (m === cur) + '" data-k="' + m.k + '"><span class="av lg" style="background:' + m.c + ';width:50px;height:50px">' + m.ini + '</span><span><b>' + esc(m.n + ' ' + m.ap) + '</b><small>' + esc(m.edad) + '</small>' + status(m) + '</span>' + U.ico('chev-right') + '</button>';
     }).join('');
-    var nx = E.FAM.filter(function (m) { return m.prox.en; })[0];
+    var nx = E.FAM.filter(function (m) { return m.prox; })[0];
     $('[data-pp-next]').innerHTML = '<div><b style="display:flex;gap:8px;align-items:center">' + U.ico('calendar') + 'Próxima dosis</b><span>' + esc(nx.n + ' · ' + nx.prox.v) + '</span> <span class="pill" style="float:right">' + nx.prox.d + ' ' + nx.prox.m + '</span></div>';
     var m = cur;
     $('[data-pp-cert]').innerHTML = '<h3>' + U.ico('shield') + 'Pasaporte digital de vacunación</h3><div class="qr" role="img" aria-label="Código de muestra, no verificable"></div>' +
@@ -22,7 +22,7 @@
       '<div style="display:flex;gap:10px;align-items:center;margin-top:12px;text-align:left"><span class="av" style="background:' + m.c + '">' + m.ini + '</span><span><b style="font-family:var(--f-t)">' + esc(m.n + ' ' + m.ap) + '</b><small style="display:block;color:var(--muted);font-size:12px">ID de demostración: ' + esc(m.id) + '</small></span></div>' +
       '<div class="kv"><div><span>Registro</span><b>Datos ficticios</b></div><div><span>Última vacuna</span><b>' + esc(m.hist[0][1]) + ' · ' + esc(m.hist[0][0]) + '</b></div><div><span>Validez</span><b>Sin validez clínica</b></div></div>';
     var q = $('.qr', $('[data-pp-cert]')); q.appendChild(qr(m.id.charCodeAt(m.id.length - 1) * 977)); q.insertAdjacentHTML('beforeend', '<span><em>MUESTRA</em></span>');
-    $('[data-pp-rem]').innerHTML = E.FAM.filter(function (x) { return x.prox.en; }).map(function (x) {
+    $('[data-pp-rem]').innerHTML = E.FAM.filter(function (x) { return x.prox; }).map(function (x) {
       return '<div class="pp-m" style="cursor:default"><span class="av lg" style="background:' + x.c + ';width:50px;height:50px">' + x.ini + '</span><span><b>' + esc(x.n + ' ' + x.ap) + '</b><small>' + U.ico('syringe') + ' ' + esc(x.prox.v) + '</small><span class="pill lime" style="margin-top:6px;font-size:12px">' + U.ico('calendar') + 'Próxima dosis: ' + x.prox.d + ' ' + x.prox.m + '</span></span><span></span></div>';
     }).join('');
   }

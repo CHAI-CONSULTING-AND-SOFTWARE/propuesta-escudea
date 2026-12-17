@@ -13,9 +13,15 @@
     tabs.forEach(function (t, j) { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; });
     panel.setAttribute('aria-labelledby', 'st-' + s.k);
     if (focus) tabs[i].focus();
-    imgEl.style.opacity = 0;
-    setTimeout(function () { imgEl.src = U.img(s.img); imgEl.alt = s.alt; imgEl.onload = function () { imgEl.style.opacity = 1; }; }, 120);
-    $('[data-st-n]').innerHTML = U.esc(s.n) + '<svg class="spk" aria-hidden="true"><use href="#i-spk"/></svg>';
+    var ph = imgEl.parentNode, nu = new Image();
+    nu.alt = s.alt; nu.width = 683; nu.height = 1024; nu.className = 'st-in';
+    nu.onload = function () {
+      ph.appendChild(nu);
+      requestAnimationFrame(function () { nu.classList.add('on'); });
+      setTimeout(function () { var old = imgEl; imgEl = nu; nu.classList.remove('st-in', 'on'); if (old !== nu) ph.removeChild(old); }, U.reduce ? 0 : 560);
+    };
+    nu.src = U.img(s.img);
+    $('[data-st-n]').textContent = s.n;
     $('[data-st-a]').textContent = s.a;
     $('[data-st-lead]').textContent = s.lead;
     $('[data-st-v]').innerHTML = s.v.map(function (v) { return '<span class="pill lime">' + U.esc(v) + '</span>'; }).join('');

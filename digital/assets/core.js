@@ -221,6 +221,60 @@
     return { ask: ask };
   }
 
-  window.UI = { $: $, $$: $$, esc: esc, ico: ico, norm: norm, img: img, qp: qp, toast: toast, tabs: tabs, Sel: Sel, estela: estela, reduce: reduce, D: D, R: R };
+  /* acceso flotante a Estela (páginas públicas) */
+  function fab() {
+    if (!hd || document.body.classList.contains('no-fab') || document.querySelector('[data-chat]')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fab-estela'; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<img src="' + D + 'img/estela/estela.svg" alt="" width="840" height="906"><span>¿Te ayudo?</span>';
+    b.setAttribute('aria-label', 'Abrir el chat con Estela Manitos de Seda');
+    var p = document.createElement('div');
+    p.className = 'fab-panel'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'false'); p.setAttribute('aria-label', 'Chat con Estela Manitos de Seda');
+    p.innerHTML = '<div class="chat-h"><img src="' + D + 'img/estela/estela.svg" alt="" width="840" height="906"><div><b>Estela Manitos de Seda</b><small>Demostración · respuestas por reglas</small></div><button type="button" class="fab-x" aria-label="Cerrar el chat">' + ico('x') + '</button></div>' +
+      '<div class="log" data-log role="log" aria-live="polite"></div><div class="sug" data-sug aria-label="Sugerencias"></div>' +
+      '<form class="chat-f" data-form><label class="sr" for="fab-q">Escribe tu consulta</label><input class="inp" id="fab-q" maxlength="200" autocomplete="off" placeholder="Escribe tu consulta…"><button type="submit" aria-label="Enviar">' + ico('send') + '</button></form>' +
+      '<a class="fab-more" href="' + D + 'estela/">Abrir la página de Estela' + ico('arrow-right') + '</a>';
+    document.body.appendChild(p); document.body.appendChild(b);
+    var bot = null;
+    function open(o) {
+      p.hidden = !o; b.setAttribute('aria-expanded', o); b.classList.toggle('on', o);
+      if (o) { if (!bot) bot = estela(p); setTimeout(function () { $('#fab-q').focus(); }, 30); } else b.focus();
+    }
+    b.addEventListener('click', function () { open(p.hidden); });
+    $('.fab-x', p).addEventListener('click', function () { open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) open(false); });
+  }
+
+  /* recorridos comerciales (modo presentación, solo en esta pestaña) */
+  var TOURS = {
+    familia: { n: 'Recorrido familiar', steps: [
+      ['Web de Escudea', ''], ['Estela te orienta', 'estela/?q=agendar'],
+      ['Solicitud de cita', 'agendar/?para=nino&vacuna=Influenza&sucursal=piantini&tour=1'],
+      ['Confirmación simulada por WhatsApp', 'mensajes/?m=confirma'], ['Aventura infantil', 'aventuras/?n=Mateo'],
+      ['Certificado de valentía', 'valentia/?n=Mateo%20Rivera&s=piantini&st=estrella,corazon,curita'], ['Portal Mi Familia', 'familia/?m=mateo']] },
+    empresa: { n: 'Recorrido empresarial', steps: [
+      ['Escudea Business', 'business/'], ['Solicitud de jornada', 'business/?sim=1#simulador'],
+      ['Campaña simulada', 'business/portal/?nueva=1'], ['Portal empresarial', 'business/portal/?vista=calendario'], ['Panel Escudea', 'admin/?sol=nueva']] }
+  };
+  function tour() {
+    var t; try { t = JSON.parse(sessionStorage.getItem('esc_tour') || 'null'); } catch (e) { t = null; }
+    if (!t || !TOURS[t.k]) return;
+    var T = TOURS[t.k], i = t.i, bar = document.createElement('nav');
+    bar.className = 'tour-bar'; bar.setAttribute('aria-label', 'Recorrido de presentación');
+    bar.innerHTML = '<span class="tb-k">' + ico('play') + T.n + '</span><span class="tb-s">Paso ' + (i + 1) + ' de ' + T.steps.length + ': <b>' + esc(T.steps[i][0]) + '</b></span>' +
+      '<span class="tb-a">' + (i ? '<button type="button" data-tb="-1">' + ico('arrow-left') + 'Anterior</button>' : '') +
+      (i < T.steps.length - 1 ? '<button type="button" class="nx" data-tb="1">Siguiente' + ico('arrow-right') + '</button>' : '<a class="nx" href="' + D + 'demo/">Terminar' + ico('check') + '</a>') +
+      '<button type="button" data-tb="x" aria-label="Salir del recorrido">' + ico('x') + '</button></span>';
+    document.body.appendChild(bar); document.body.classList.add('has-tour');
+    bar.addEventListener('click', function (e) {
+      var x = e.target.closest('[data-tb]'); if (!x) return;
+      if (x.dataset.tb === 'x') { sessionStorage.removeItem('esc_tour'); bar.parentNode.removeChild(bar); document.body.classList.remove('has-tour'); return; }
+      var j = i + (+x.dataset.tb); sessionStorage.setItem('esc_tour', JSON.stringify({ k: t.k, i: j })); location.href = D + T.steps[j][1];
+    });
+  }
+  function startTour(k) { sessionStorage.setItem('esc_tour', JSON.stringify({ k: k, i: 0 })); location.href = D + TOURS[k].steps[0][1]; }
+
+  window.UI = { $: $, $$: $$, esc: esc, ico: ico, norm: norm, img: img, qp: qp, toast: toast, tabs: tabs, Sel: Sel, estela: estela, startTour: startTour, TOURS: TOURS, reduce: reduce, D: D, R: R };
   document.documentElement.classList.remove('no-js');
+  fab(); tour();
 })();
