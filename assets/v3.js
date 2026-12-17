@@ -93,13 +93,79 @@
     });
   });
 
+
+  // ARS: buscar, elegir y agendar con el seguro
+  var arsSel = '';
+  (function () {
+    var list = document.querySelector('.ars-l'), q = document.querySelector('[data-ars-q]'), out = document.querySelector('[data-ars-r]');
+    if (!list) return;
+    var btns = [].slice.call(list.querySelectorAll('.ars-b')), total = btns.length;
+    var norm = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\bars\b|seguros?|salud/g, '').replace(/\s+/g, ' ').trim(); };
+    var tick = '<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>';
+    var esc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    btns.forEach(function (b, i) { b.parentNode.style.setProperty('--i', i); });
+    var pop = function () { out.classList.remove('pop'); void out.offsetWidth; out.classList.add('pop'); };
+    var show = function (b) {
+      var n = b.dataset.ars;
+      arsSel = n;
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      list.classList.add('has-sel');
+      out.innerHTML = '<div class="ok">' + tick + '<b>Sí, recibimos ' + esc(n) + '</b></div>' +
+        '<p>Lleva tu carnet del seguro. Antes de vacunar te decimos qué cubre y cuánto te toca pagar.</p>' +
+        '<div class="row"><a class="btn btn-lime" href="#reserva" data-ars-go>Agendar con ' + esc(n) + '</a>' +
+        '<a class="btn btn-ghost-dark" target="_blank" rel="noopener" href="' + WA + encodeURIComponent('Hola, tengo ' + n + '. ¿Qué vacunas me cubre y cuánto me toca pagar?') + '">Ver cobertura</a></div>';
+      pop();
+    };
+    var reset = function () {
+      arsSel = '';
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      list.classList.remove('has-sel');
+      out.innerHTML = '<p class="ars-r0">Recibimos ' + total + ' seguros. Elige el tuyo para ver cómo agendar.</p>';
+    };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true') return reset();
+        show(b);
+        var r = out.getBoundingClientRect();
+        if (r.top < 70 || r.bottom > innerHeight) out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      });
+    });
+    out.addEventListener('click', function (e) {
+      var go = e.target.closest('[data-ars-go]');
+      if (!go) return;
+      e.preventDefault();
+      document.getElementById('reserva').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { var f = document.querySelector('#reserva .dd-btn, #reserva select'); f && f.focus({ preventScroll: true }); }, 500);
+    });
+    var none = document.createElement('li');
+    none.className = 'ars-none'; none.hidden = true;
+    list.appendChild(none);
+    q.addEventListener('input', function () {
+      var v = norm(q.value), shown = [];
+      btns.forEach(function (b) { var ok = !v || norm(b.dataset.ars).indexOf(v) > -1; b.parentNode.hidden = !ok; if (ok) shown.push(b); });
+      none.hidden = shown.length > 0;
+      if (!shown.length) none.innerHTML = '<b>No la vemos en la lista.</b> <a target="_blank" rel="noopener" href="' + WA + encodeURIComponent('Hola, tengo ' + q.value.trim() + '. ¿La aceptan?') + '">Pregúntanos por WhatsApp</a> y te confirmamos al momento.';
+      if (shown.length === 1 && v.length > 1) show(shown[0]);
+    });
+    q.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      var first = btns.filter(function (b) { return !b.parentNode.hidden; })[0];
+      if (first) { show(first); first.focus(); }
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { list.classList.add('in'); io.disconnect(); } }, { threshold: .2 });
+      io.observe(list);
+    }
+  })();
+
   // reserva rápida
   var rs = document.getElementById('reserva');
   rs.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var d = new FormData(rs);
     var donde = d.get('donde') === 'A domicilio' ? 'a domicilio' : 'en la sucursal ' + d.get('donde');
-    window.open(WA + encodeURIComponent('Hola, quiero agendar una vacuna.\nPara: ' + d.get('quien') + '\nVacuna: ' + d.get('vacuna') + '\nDónde: ' + donde), '_blank', 'noopener');
+    window.open(WA + encodeURIComponent('Hola, quiero agendar una vacuna.\nPara: ' + d.get('quien') + '\nVacuna: ' + d.get('vacuna') + '\nDónde: ' + donde + (arsSel ? '\nARS: ' + arsSel : '')), '_blank', 'noopener');
   });
 
   // cotización de empresas por WhatsApp
