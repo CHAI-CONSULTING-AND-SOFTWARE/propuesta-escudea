@@ -102,23 +102,51 @@
     });
   });
 
-  // sucursales
-  var bImg = document.querySelector('[data-br-img]'), bCap = document.querySelector('[data-br-cap]'), bMap = document.querySelector('[data-br-map]');
-  document.querySelectorAll('[data-br]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('[data-br]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-      var name = b.textContent.trim();
-      bImg.style.opacity = '0';
-      setTimeout(function () {
-        bImg.src = IMG + b.dataset.br + (b.dataset.br === 'bellavista1002' ? '.png' : '.webp');
-        bImg.alt = 'Fachada de la sucursal Escudea ' + name; bImg.style.opacity = '1';
-      }, 150);
-      bCap.textContent = 'Escudea ' + name;
-      bMap.textContent = 'Cómo llegar a ' + name;
-      bMap.href = 'https://www.google.com/maps/search/' + encodeURIComponent('Escudea ' + name + ' Santo Domingo');
+  // sucursales: lista + detalle
+  var BR = [
+    { n: 'Piantini', z: 'Distrito Nacional', img: 'piantini.webp', a: 'Max Henríquez Ureña 83, Plaza Morichal, local 10-A', m: 'https://www.google.com/maps/place/Escudea+Centro+de+Vacunacion+Piantini/@18.4714286,-69.9395894,17z' },
+    { n: 'Bella Vista 307', z: 'Distrito Nacional', img: 'bellavista.webp', a: 'Av. Rómulo Betancourt 316, Plaza Nicole, local 308. Entre la Pedro A. Bobea y la Higuemota', m: 'https://www.google.com/maps/place/Escudea+Centro+de+Vacunacion+Infantil+-+Bella+Vista/@18.457517,-69.9401215,17z' },
+    { n: 'Sarasota 100', z: 'Distrito Nacional', img: 'bellavista1002.png', a: 'Av. Sarasota esq. calle Recodo, Plaza Sarasota 100 Business Center, local 302, Bella Vista', m: 'https://maps.app.goo.gl/9pXvLUEUrQ14Whf86' },
+    { n: 'Arroyo Hondo', z: 'Distrito Nacional', img: 'arroyohondo.webp', a: 'C/ Wilfredo García esq. Juan Mejía Cotes, Plaza Patio Chiquito, local 4. Al lado del Supermercado Nacional', m: 'https://maps.app.goo.gl/xqLYHndfo18BbUv8A' },
+    { n: 'Patio Colombia', z: 'Distrito Nacional', img: 'patiocolombia.webp', a: 'Av. República de Colombia esq. Av. de la Realeza, Patio Colombia, local 20', m: 'https://www.google.com/maps/place/Escudea+Centro+de+Vacunaci%C3%B3n+Infantil+-+Patio+Colombia/@18.5066721,-69.9841462,17z' },
+    { n: 'Alameda', z: 'Santo Domingo Oeste', img: 'alameda.webp', a: 'Cuadra Alameda, local 3. Prol. Av. 27 de Febrero, cerca del km 13 de la Duarte', m: 'https://www.google.com/maps/place/Escudea+Centro+de+Vacunaci%C3%B3n+-+Alameda/@18.4989078,-69.9995046,17z' },
+    { n: 'Luperón', z: 'Santo Domingo Oeste', img: 'luperon.webp', a: 'Av. Luperón casi esq. Gustavo Mejía Ricart, Multiplaza Sirena Luperón, local 23', m: 'https://maps.app.goo.gl/ZSGYhSXQqVDFreYE9' },
+    { n: 'San Isidro', z: 'Santo Domingo Este', img: 'sanisidro.webp', a: 'Autopista Rafael Tomás Fernández Domínguez, Plaza La Cuadra, 2do nivel', m: 'https://maps.app.goo.gl/rVPrSJczXYUC6s8z8' }
+  ];
+  (function () {
+    var L = document.querySelector('[data-br-l]'), D = document.querySelector('[data-br-d]'), cur = null;
+    if (!L) return;
+    function show(v, btn) {
+      cur = v;
+      [].forEach.call(L.querySelectorAll('.vx-i'), function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+      D.innerHTML = '<div class="vx-ph"><img src="' + IMG + v.img + '" alt="Fachada de la sucursal Escudea ' + v.n + '" width="401" height="386"></div>' +
+        '<div class="vx-tx"><span class="tag t-bebes">' + v.z + '</span><h3>Escudea ' + v.n + '</h3><p>' + v.a + '</p>' +
+        '<ul class="br-h"><li><b>Lun. a vie.</b><span>8 a. m. – 5 p. m.</span></li><li><b>Sábados</b><span>8:30 a. m. – 4 p. m.</span></li><li><b>Domingos</b><span>Cerrado</span></li></ul>' +
+        '<div class="vx-ac"><a class="btn btn-lime" href="#reserva" data-br-go>Agendar aquí</a>' +
+        '<a class="btn btn-ghost-dark" target="_blank" rel="noopener" href="' + v.m + '">Cómo llegar</a></div></div>';
+      D.classList.remove('pop'); void D.offsetWidth; D.classList.add('pop');
+    }
+    BR.forEach(function (v, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'vx-i'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="vx-n"></span><span class="vx-b"></span>';
+      b.querySelector('.vx-n').textContent = v.n; b.querySelector('.vx-b').textContent = v.z;
+      b.addEventListener('click', function () {
+        show(v, b);
+        if (matchMedia('(max-width:820px)').matches) { var r = D.getBoundingClientRect(); if (r.top < 70 || r.top > innerHeight * .6) D.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+      li.appendChild(b); L.appendChild(li);
+      if (!i) show(v, b);
     });
-  });
-
+    D.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-br-go]')) return;
+      e.preventDefault();
+      var sel = document.querySelector('#reserva [name="donde"]');
+      [].forEach.call(sel.options, function (o, i) { if (o.text === cur.n) sel.selectedIndex = i; });
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      document.getElementById('reserva').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  })();
 
   // ARS: buscar, elegir y agendar con el seguro
   var arsSel = '';
