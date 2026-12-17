@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi Familia Escudea · demostración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Lato:wght@400;700;900&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v2.css?v=3">
+<link rel="stylesheet" href="familia.css?v=1">
+</head>
+<body class="pf-body">
+
+<a class="skip" href="#portal">Saltar al contenido</a>
+<p class="concept">Portal demostrativo con una familia ficticia · ningún dato es real y nada se guarda</p>
+
+<header class="hd is-solid">
+  <div class="hd-in">
+    <a class="hd-logo" href="index.html"><img src="../assets/img/logo-nube2.png" width="550" height="254" alt="Escudea, volver a la portada"></a>
+    <p class="pf-title">Mi Familia Escudea</p>
+    <a class="b b-line pf-back" href="index.html#familia">Volver a la portada</a>
+  </div>
+</header>
+
+<main class="pf" id="portal">
+  <aside class="pf-side" aria-label="Miembros de la familia">
+    <p class="pf-fam">Familia Rivera</p>
+    <div class="pf-people" role="tablist" aria-label="Elige un miembro" data-people></div>
+  </aside>
+
+  <section class="pf-main" aria-live="polite">
+    <div class="pf-hello">
+      <h1 data-who-name>Mateo</h1>
+      <p data-who-sub>8 meses</p>
+    </div>
+    <nav class="pf-tabs" role="tablist" aria-label="Secciones" data-tabs>
+      <button role="tab" aria-selected="true" data-v="carnet">Carnet</button>
+      <button role="tab" aria-selected="false" tabindex="-1" data-v="historial">Historial</button>
+      <button role="tab" aria-selected="false" tabindex="-1" data-v="citas">Próximas citas</button>
+      <button role="tab" aria-selected="false" tabindex="-1" data-v="avisos">Recordatorios</button>
+      <button role="tab" aria-selected="false" tabindex="-1" data-v="docs">Documentos</button>
+      <button role="tab" aria-selected="false" tabindex="-1" data-v="valentia">Valentía</button>
+    </nav>
+    <div class="pf-view" role="tabpanel" data-view tabindex="0"></div>
+  </section>
+</main>
+
+<div class="pf-toast" role="status" data-toast></div>
+
+<footer class="ft">
+  <div class="ft-in">
+    <p class="ft-slogan">Creamos memorias positivas</p>
+    <div class="ft-meta">
+      <p><b>Escudea</b> · Centro de vacunación · Santo Domingo</p>
+      <p>Propuesta conceptual desarrollada por <b>Aufrasoft</b>, socio tecnológico de Escudea.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="familia.js?v=1"></script>
+</body>
+</html>

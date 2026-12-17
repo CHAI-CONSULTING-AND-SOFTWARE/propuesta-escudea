@@ -146,4 +146,112 @@
   show('bebe');
   [tx, ph].forEach(function (el) { el.classList.remove('swap'); });
   window.addEventListener('resize', function () { var on = tabs[order.indexOf(cur)]; run.style.setProperty('--run', (on.offsetLeft + 8) + 'px'); });
+
+  /* aparición de bloques */
+  var rv = [].slice.call(document.querySelectorAll('[data-rv]'));
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.18 });
+    rv.forEach(function (el) { io.observe(el); });
+  } else { rv.forEach(function (el) { el.classList.add('is-in'); }); }
+
+  /* Escu: demostración del asistente */
+  (function () {
+    var box = document.querySelector('[data-chat]');
+    if (!box) return;
+    var log = box.querySelector('[data-log]'), sug = box.querySelector('[data-sug]'), form = box.querySelector('[data-form]'), input = form.querySelector('input');
+    var BR = [
+      ['Piantini', 'Distrito Nacional', 'Max Henríquez Ureña 83, Plaza Morichal, local 10-A', 'https://www.google.com/maps/place/Escudea+Centro+de+Vacunacion+Piantini/@18.4714286,-69.9395894,17z'],
+      ['Bella Vista 307', 'Distrito Nacional', 'Av. Rómulo Betancourt 316, Plaza Nicole, local 308', 'https://www.google.com/maps/place/Escudea+Centro+de+Vacunacion+Infantil+-+Bella+Vista/@18.457517,-69.9401215,17z'],
+      ['Sarasota 100', 'Distrito Nacional', 'Av. Sarasota esq. calle Recodo, Plaza Sarasota 100, local 302', 'https://maps.app.goo.gl/9pXvLUEUrQ14Whf86'],
+      ['Arroyo Hondo', 'Distrito Nacional', 'Plaza Patio Chiquito, local 4, al lado del Supermercado Nacional', 'https://maps.app.goo.gl/xqLYHndfo18BbUv8A'],
+      ['Patio Colombia', 'Distrito Nacional', 'Av. República de Colombia esq. Av. de la Realeza, local 20', 'https://www.google.com/maps/place/Escudea+Centro+de+Vacunaci%C3%B3n+Infantil+-+Patio+Colombia/@18.5066721,-69.9841462,17z'],
+      ['Alameda', 'Santo Domingo Oeste', 'Cuadra Alameda, local 3, Prol. Av. 27 de Febrero', 'https://www.google.com/maps/place/Escudea+Centro+de+Vacunaci%C3%B3n+-+Alameda/@18.4989078,-69.9995046,17z'],
+      ['Luperón', 'Santo Domingo Oeste', 'Multiplaza Sirena Luperón, local 23', 'https://maps.app.goo.gl/ZSGYhSXQqVDFreYE9'],
+      ['San Isidro', 'Santo Domingo Este', 'Plaza La Cuadra, 2do nivel, Autopista San Isidro', 'https://maps.app.goo.gl/rVPrSJczXYUC6s8z8']
+    ];
+    var ARS = ['Humano', 'ARS Universal', 'SeNaSa', 'ARS Reservas', 'SURA', 'Mapfre', 'ARS Monumental', 'ARS Futuro', 'ARS CMD', 'Primera ARS', 'Bupa', 'ARS Renacer', 'WorldWide Seguros'];
+    var n = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    var esc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var wa = function (t) { return WA + encodeURIComponent(t); };
+    var act = function (list) { return '<span class="act">' + list.map(function (a) { return '<a target="_blank" rel="noopener" href="' + esc(a[1]) + '">' + esc(a[0]) + '</a>'; }).join('') + '</span>'; };
+    var HOURS = 'Lunes a viernes de 8:00 a. m. a 5:00 p. m. y sábados de 8:30 a. m. a 4:00 p. m. Los domingos cerramos.';
+    var START = ['¿Dónde quedan?', '¿Aceptan mi seguro?', '¿Van a domicilio?', 'Horario', 'Quiero agendar', '¿Qué vacuna le toca a mi hijo?'];
+
+    function answer(q) {
+      var t = n(q);
+      if (/fiebre|alerg|reacci|efecto|sintom|dolor|enferm|medicament|esquema|que vacunas?|cual(es)? vacunas?|le toca|me toca|atrasad|puede vacunar|puedo vacunar|es segur|contraindic|diagnos/.test(t)) {
+        return { h: 'Esa pregunta la debe responder nuestro personal de salud. Yo no doy diagnósticos ni indico vacunas para cada persona. Te paso con una enfermera de Escudea.' +
+          act([['Hablar con una enfermera', wa('Hola, tengo una consulta de salud: ' + q)]]) + '<span class="warn">Si es una urgencia, ve a la emergencia más cercana.</span>', s: ['¿Dónde quedan?', 'Quiero agendar'] };
+      }
+      var ars = ARS.filter(function (a) { var k = n(a).replace(/\bars\b|seguros/g, '').trim(); return k && t.indexOf(k) > -1; });
+      if (ars.length) {
+        return { h: 'Sí, recibimos <b>' + esc(ars[0]) + '</b>. Lo que cubre depende de tu plan: te lo confirmamos antes de vacunar, con tu carnet del seguro.' +
+          act([['Confirmar mi cobertura', wa('Hola, tengo ' + ars[0] + '. ¿Qué vacunas me cubre?')]]), s: ['¿Dónde quedan?', 'Quiero agendar'] };
+      }
+      var br = BR.filter(function (b) { return t.indexOf(n(b[0]).replace(/ \d+$/, '')) > -1 || t.indexOf(n(b[0])) > -1; });
+      if (!br.length && /domingo oeste|\bsdo\b/.test(t)) br = BR.filter(function (b) { return b[1] === 'Santo Domingo Oeste'; });
+      if (!br.length && /domingo este|\bsde\b/.test(t)) br = BR.filter(function (b) { return b[1] === 'Santo Domingo Este'; });
+      if (br.length) {
+        return { h: br.map(function (b) { return '<b>Escudea ' + esc(b[0]) + '</b><br>' + esc(b[2]) + '.' + act([['Cómo llegar', b[3]], ['Agendar aquí', wa('Hola, quiero agendar en la sucursal ' + b[0])]]); }).join('<br>'), s: ['Horario', '¿Aceptan mi seguro?'] };
+      }
+      if (/sucursal|donde|queda|cerca|ubicac|direcci|local|sector/.test(t)) {
+        return { h: 'Tenemos 8 sucursales: Piantini, Bella Vista 307, Sarasota 100, Arroyo Hondo y Patio Colombia en el Distrito Nacional; Alameda y Luperón en Santo Domingo Oeste, y San Isidro en Santo Domingo Este. ¿Cuál te queda mejor?', s: BR.map(function (b) { return b[0]; }) };
+      }
+      if (/seguro|\bars\b|asegura|cubre|cobertura/.test(t)) {
+        return { h: 'Recibimos ' + ARS.length + ' seguros, entre ellos Humano, ARS Universal, SeNaSa, ARS Reservas, SURA y Mapfre. ¿Cuál tienes?', s: ['Humano', 'SeNaSa', 'Universal', 'Mapfre', 'SURA'] };
+      }
+      if (/casa|domicilio|visita|hogar/.test(t)) {
+        return { h: 'Sí, vamos a tu casa. Nos escribes con tu sector y quién se vacuna, te confirmamos día y hora, y llegamos con la vacuna en su nevera.' + act([['Pedir visita a domicilio', wa('Hola, quiero vacunación a domicilio')]]), s: ['Horario', '¿Aceptan mi seguro?'] };
+      }
+      if (/empresa|oficina|jornada|emplead|colaborador|corporativ/.test(t)) {
+        return { h: 'Llevamos la jornada a tu empresa. Facturamos a la empresa o a la ARS de cada empleado y entregamos constancia individual.' + act([['Cotizar una jornada', wa('Hola, quiero cotizar una jornada de vacunación para mi empresa')]]), s: ['¿Aceptan mi seguro?', 'Horario'] };
+      }
+      if (/horario|\bhoras?\b|\babre|\bcierra|sabado|domingos?\b|feriado/.test(t)) {
+        return { h: HOURS + ' Te recomiendo confirmar por WhatsApp los días feriados.', s: ['¿Dónde quedan?', 'Quiero agendar'] };
+      }
+      if (/precio|cuesta|cuanto|costo|valor|pagar/.test(t)) {
+        return { h: 'El precio depende de la vacuna, la marca y tu seguro. Te lo decimos exacto por WhatsApp antes de que vengas.' + act([['Preguntar el precio', wa('Hola, quiero saber el precio de una vacuna')]]), s: ['¿Aceptan mi seguro?', 'Quiero agendar'] };
+      }
+      if (/agend|\bcitas?\b|reserv|turno/.test(t)) {
+        return { h: '¡Claro! ¿Dónde prefieres vacunar?' + act([['En una sucursal', wa('Hola, quiero agendar una cita en una sucursal')], ['En mi casa', wa('Hola, quiero agendar vacunación a domicilio')]]), s: ['¿Dónde quedan?', 'Horario'] };
+      }
+      if (/^(hola|buen|saludo|hey|klk|que tal)/.test(t)) {
+        return { h: '¡Hola! ¿En qué te ayudo?', s: START };
+      }
+      if (/gracias/.test(t)) return { h: '¡Con gusto! Aquí estoy para lo que necesites.', s: START };
+      return { h: 'Todavía no tengo esa respuesta. Te paso con el equipo de Escudea, que te responde al momento.' + act([['Escribir por WhatsApp', wa('Hola, tengo una pregunta: ' + q)]]), s: START };
+    }
+
+    function add(cls, html, text) {
+      var m = document.createElement('div'); m.className = 'msg ' + cls;
+      if (text !== undefined) m.textContent = text; else m.innerHTML = html;
+      log.appendChild(m); log.scrollTop = log.scrollHeight;
+    }
+    function chips(list) {
+      sug.innerHTML = '';
+      list.forEach(function (c) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+        b.addEventListener('click', function () { ask(c); });
+        sug.appendChild(b);
+      });
+    }
+    var busy = false;
+    function ask(q) {
+      q = q.trim().slice(0, 200);
+      if (!q || busy) return;
+      busy = true;
+      add('msg-u', null, q);
+      var ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>'; ty.setAttribute('aria-label', 'Escu está escribiendo');
+      log.appendChild(ty); log.scrollTop = log.scrollHeight;
+      setTimeout(function () {
+        ty.remove();
+        var r = answer(q); add('msg-e', r.h); chips(r.s); busy = false;
+      }, reduce ? 0 : 650);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); input.value = ''; });
+    add('msg-e', 'Hola, soy <b>Escu</b>. Te ayudo con sucursales, horarios, seguros, visitas a domicilio y citas. ¿Qué necesitas?');
+    chips(START);
+  })();
 })();
