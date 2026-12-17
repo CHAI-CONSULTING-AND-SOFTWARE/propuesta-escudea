@@ -89,7 +89,7 @@
     $('[data-back-t]').textContent = cur ? 'Anterior: ' + STEPS[cur - 1].t : 'Anterior';
     $('[data-next-t]').textContent = cur === 4 ? 'Preparar solicitud' : cur === 3 && !st.ars ? 'Omitir y continuar' : 'Continuar';
     next.querySelector('use').setAttribute('href', cur === 4 ? '#i-check' : '#i-arrow-right'); next.hidden = false;
-    $('[data-prog]').style.width = ((cur + 1) / 5 * 100) + '%'; $('[data-prog-t]').textContent = 'Paso ' + (cur + 1) + ' de 5';
+    $('[data-prog]').style.width = ((cur + 1) / 5 * 100) + '%'; $('[data-prog-t]').textContent = 'Paso ' + (cur + 1) + ' de 5 · ' + STEPS[cur].t;
     drawSteps();
     if (focus) $('[data-wz-t]').focus();
     var inp = $('#sector'); if (inp) inp.addEventListener('input', function () { st.sector = inp.value; drawSteps(); });

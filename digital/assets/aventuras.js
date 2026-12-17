@@ -6,6 +6,7 @@
   var ROOMS = [['v2/img/svc-sucursal.webp', 'La sala de espera', 'Tiene dibujos, colores y un lugar para sentarte con tu familia.'], ['assets/img/t-escudea6.webp', 'El cuarto de vacunas', 'Hay una camita, peluches y una tele con dibujitos.'], ['digital/img/fotos/sala-sarasota.webp', 'Nuestras sucursales', 'Todas están pensadas para que te sientas cómodo.']];
   var CREW = [['L', 'Luz Manitos de Seda', 'Le encanta contar chistes.', '#D7F0EE'], ['M', 'Marisol Manitos de Seda', 'Siempre tiene una curita de colores.', '#FFE3EA'], ['D', 'Daniela Manitos de Seda', 'Te explica todo con calma.', '#E4F4C4']];
   var CARDS = [['syringe', 'Puede que sientas un pinchacito', 'Dura poquito. Si te duele, puedes decirlo.'], ['heart', 'Llorar está bien', 'Nadie se enoja. Te abrazamos y esperamos contigo.'], ['users', 'No estás solo', 'Quien te acompaña puede tomarte la mano.'], ['bandage', 'Una curita de colores', 'Al final te ponemos tu curita y ¡a celebrar!']];
+  var POSE = ['saluda', 'tarjeta', 'saluda', 'corazon', 'corazon', 'estrella'];
   var S = [
     { t: '¡Hola! Soy Estela', say: function () { return hi('Bienvenido a tu aventura') + '. Soy Estela Manitos de Seda y hoy te voy a contar cómo será tu visita a Escudea.'; },
       act: function () { return '<div class="fld sc-name"><label for="kn">¿Cómo te llamas? <small>(opcional)</small></label><input class="inp" id="kn" maxlength="20" autocomplete="off" placeholder="Un nombre de juego" value="' + esc(st.name) + '"></div>'; } },
@@ -45,6 +46,8 @@
     $('[data-sc-n]').textContent = 'Escena ' + (cur + 1) + ' de ' + S.length;
     $('[data-sc-t]').textContent = s.t; $('[data-sc-say]').innerHTML = s.say(); $('[data-sc-act]').innerHTML = s.act();
     sc.dataset.i = cur;
+    var im = $('[data-sc-img]'), src = U.D + 'img/estela/' + POSE[cur] + '.webp';
+    if (im.getAttribute('src') !== src) { im.classList.add('sw'); setTimeout(function () { im.setAttribute('src', src); im.classList.remove('sw'); }, U.reduce ? 0 : 180); }
     $('[data-prev]').style.visibility = cur ? 'visible' : 'hidden';
     $('[data-next]').style.visibility = cur < S.length - 1 ? 'visible' : 'hidden';
     $('[data-next-t]').textContent = cur === 0 ? '¡Vamos!' : 'Siguiente';
@@ -76,5 +79,6 @@
   var vb = $('[data-voice]');
   if (!('speechSynthesis' in window)) vb.hidden = true;
   vb.addEventListener('click', function () { voice = !voice; vb.setAttribute('aria-pressed', voice); vb.querySelector('span').textContent = voice ? 'Narración activada' : 'Escuchar a Estela'; if (voice) speak(S[cur].say()); else speechSynthesis.cancel(); });
+  ['tarjeta', 'corazon', 'estrella'].forEach(function (p) { var i = new Image(); i.src = U.D + 'img/estela/' + p + '.webp'; });
   render(false, 1);
 })();

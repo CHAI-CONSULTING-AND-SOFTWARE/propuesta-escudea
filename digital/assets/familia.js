@@ -32,6 +32,7 @@
   function render() {
     var m = cur, p = m.prox;
     $$('.mem[data-k]', memBox).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.k === m.k); });
+    var on = $('.mem[aria-pressed="true"]', memBox); if (on && memBox.scrollWidth > memBox.clientWidth) memBox.scrollLeft = Math.max(0, on.offsetLeft - memBox.offsetLeft - 16);
     $('[data-acts]').innerHTML = (p ? '<a class="act-c lime" href="' + U.D + 'agendar/?para=' + etapa(m) + '&vacuna=' + encodeURIComponent(p.v === 'Refuerzo DPT' ? 'DPT y polio' : p.v) + '">' + U.ico('calendar') + '<span><b>Agendar ' + esc(p.v) + '</b><small>' + esc(m.n) + ' · a partir del ' + esc(p.d + ' ' + p.m + ' ' + p.y) + '</small></span>' + U.ico('arrow-right') + '</a>'
       : '<div class="act-c">' + U.ico('info') + '<span><b>' + esc(m.n) + ' no tiene dosis programadas</b><small>Puedes pedir una asesoría para revisar su carnet.</small></span><a class="btn btn-line btn-xs" href="' + U.D + 'agendar/?vacuna=asesoria">Pedir asesoría</a></div>') +
       '<button type="button" class="act-c" data-goto="t-rec">' + U.ico('bell') + '<span><b>Avisos de la familia</b><small>' + pend + ' recordatorios pendientes</small></span>' + U.ico('arrow-right') + '</button>' +

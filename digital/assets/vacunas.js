@@ -22,7 +22,7 @@
     cnt.textContent = l.length === 1 ? '1 vacuna encontrada' : l.length + ' vacunas encontradas';
     if (!l.length) {
       list.innerHTML = ''; det.hidden = false;
-      det.innerHTML = '<div class="empty"><img src="' + U.D + 'img/estela/estela.svg" alt="" width="840" height="906" style="width:110px"><h2 style="font-size:22px">No encontramos esa vacuna</h2><p style="margin:8px 0 16px;color:var(--ink-2)">Revisa cómo la escribiste o pregúntale al equipo de Escudea.</p><button type="button" class="btn btn-line btn-sm" data-clear>Ver todas</button></div>';
+      det.innerHTML = '<div class="empty"><img src="' + U.D + 'img/estela/corazon.webp" alt="" width="309" height="479" style="width:90px"><h2 style="font-size:22px">No encontramos esa vacuna</h2><p style="margin:8px 0 16px;color:var(--ink-2)">Revisa cómo la escribiste o pregúntale al equipo de Escudea.</p><button type="button" class="btn btn-line btn-sm" data-clear>Ver todas</button></div>';
       return;
     }
     var acc = mq.matches;

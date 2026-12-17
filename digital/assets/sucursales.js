@@ -5,11 +5,19 @@
   var zonas = ['todas', 'Distrito Nacional', 'Santo Domingo Oeste', 'Santo Domingo Este'];
   Z.innerHTML = zonas.map(function (z) { return '<button type="button" class="chip" aria-pressed="' + (z === zona) + '" data-z="' + z + '">' + (z === 'todas' ? 'Todas' : z) + '</button>'; }).join('');
   function km(a, b) { var R = 6371, r = Math.PI / 180, dl = (b.la - a.la) * r, dn = (b.lo - a.lo) * r; var h = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.la * r) * Math.cos(b.la * r) * Math.sin(dn / 2) * Math.sin(dn / 2); return 2 * R * Math.asin(Math.sqrt(h)); }
-  function map(b) {
-    var d = .012, src = 'https://www.openstreetmap.org/export/embed.html?bbox=' + (b.lo - d) + '%2C' + (b.la - d * .6) + '%2C' + (b.lo + d) + '%2C' + (b.la + d * .6) + '&layer=mapnik&marker=' + b.la + '%2C' + b.lo;
-    if (M.getAttribute('src') !== src) M.setAttribute('src', src);
+  /* El mapa se carga cuando su contenedor ya tiene medidas reales, y se recarga si cambia el ancho. */
+  var box = M.parentNode, lastW = 0, lastB = null, rt;
+  function map(b, force) {
+    lastB = b;
+    var w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) { requestAnimationFrame(function () { map(b); }); return; }
+    var dl = .012 * Math.max(.6, Math.min(1.4, w / 760)), dv = dl * h / w;
+    var src = 'https://www.openstreetmap.org/export/embed.html?bbox=' + (b.lo - dl).toFixed(5) + '%2C' + (b.la - dv).toFixed(5) + '%2C' + (b.lo + dl).toFixed(5) + '%2C' + (b.la + dv).toFixed(5) + '&layer=mapnik&marker=' + b.la + '%2C' + b.lo;
+    M.width = w; M.height = h; lastW = w;
+    if (force || M.getAttribute('src') !== src) M.setAttribute('src', src);
     M.title = 'Mapa de Escudea ' + b.n;
   }
+  addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (lastB && Math.abs(box.clientWidth - lastW) > 40) map(lastB, true); }, 300); });
   function list() {
     var bs = E.BR.filter(function (b) { return zona === 'todas' || b.z === zona; });
     if (dist) bs.sort(function (a, b) { return dist[a.k] - dist[b.k]; });
@@ -48,5 +56,6 @@
       cur = near; list(); show();
     }, function () { msg.textContent = 'No pudimos usar tu ubicación. Puedes elegir la sucursal en la lista.'; }, { timeout: 10000, maximumAge: 60000 });
   });
-  list(); show();
+  list();
+  requestAnimationFrame(function () { requestAnimationFrame(show); });
 })();

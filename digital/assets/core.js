@@ -226,11 +226,11 @@
     if (!hd || document.body.classList.contains('no-fab') || document.querySelector('[data-chat]')) return;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'fab-estela'; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
-    b.innerHTML = '<img src="' + D + 'img/estela/estela.svg" alt="" width="840" height="906"><span>¿Te ayudo?</span>';
+    b.innerHTML = '<img src="' + D + 'img/estela/avatar.webp" alt="" width="256" height="256"><span>¿Te ayudo?</span>';
     b.setAttribute('aria-label', 'Abrir el chat con Estela Manitos de Seda');
     var p = document.createElement('div');
     p.className = 'fab-panel'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'false'); p.setAttribute('aria-label', 'Chat con Estela Manitos de Seda');
-    p.innerHTML = '<div class="chat-h"><img src="' + D + 'img/estela/estela.svg" alt="" width="840" height="906"><div><b>Estela Manitos de Seda</b><small>Demostración · respuestas por reglas</small></div><button type="button" class="fab-x" aria-label="Cerrar el chat">' + ico('x') + '</button></div>' +
+    p.innerHTML = '<div class="chat-h"><img src="' + D + 'img/estela/avatar.webp" alt="" width="256" height="256"><div><b>Estela Manitos de Seda</b><small>Demostración · respuestas por reglas</small></div><button type="button" class="fab-x" aria-label="Cerrar el chat">' + ico('x') + '</button></div>' +
       '<div class="log" data-log role="log" aria-live="polite"></div><div class="sug" data-sug aria-label="Sugerencias"></div>' +
       '<form class="chat-f" data-form><label class="sr" for="fab-q">Escribe tu consulta</label><input class="inp" id="fab-q" maxlength="200" autocomplete="off" placeholder="Escribe tu consulta…"><button type="submit" aria-label="Enviar">' + ico('send') + '</button></form>' +
       '<a class="fab-more" href="' + D + 'estela/">Abrir la página de Estela' + ico('arrow-right') + '</a>';
@@ -251,7 +251,7 @@
       ['Web de Escudea', ''], ['Estela te orienta', 'estela/?q=agendar'],
       ['Solicitud de cita', 'agendar/?para=nino&vacuna=Influenza&sucursal=piantini&tour=1'],
       ['Confirmación simulada por WhatsApp', 'mensajes/?m=confirma'], ['Aventura infantil', 'aventuras/?n=Mateo'],
-      ['Certificado de valentía', 'valentia/?n=Mateo%20Rivera&s=piantini&st=estrella,corazon,curita'], ['Portal Mi Familia', 'familia/?m=mateo']] },
+      ['Certificado de valentía', 'valentia/?n=Mateo%20Rivera&s=piantini&st=estrella,corazon,curita'], ['Portal Mi Familia', 'familia/?m=mateo'], ['Pasaporte digital', 'familia/?m=mateo&vista=pasaporte']] },
     empresa: { n: 'Recorrido empresarial', steps: [
       ['Escudea Business', 'business/'], ['Solicitud de jornada', 'business/?sim=1#simulador'],
       ['Campaña simulada', 'business/portal/?nueva=1'], ['Portal empresarial', 'business/portal/?vista=calendario'], ['Panel Escudea', 'admin/?sol=nueva']] }
@@ -264,8 +264,11 @@
     bar.innerHTML = '<span class="tb-k">' + ico('play') + T.n + '</span><span class="tb-s">Paso ' + (i + 1) + ' de ' + T.steps.length + ': <b>' + esc(T.steps[i][0]) + '</b></span>' +
       '<span class="tb-a">' + (i ? '<button type="button" data-tb="-1">' + ico('arrow-left') + 'Anterior</button>' : '') +
       (i < T.steps.length - 1 ? '<button type="button" class="nx" data-tb="1">Siguiente' + ico('arrow-right') + '</button>' : '<a class="nx" href="' + D + 'demo/">Terminar' + ico('check') + '</a>') +
-      '<button type="button" data-tb="x" aria-label="Salir del recorrido">' + ico('x') + '</button></span>';
+      '<button type="button" data-tb="x" aria-label="Salir del recorrido">' + ico('x') + '<span class="sr">Salir</span></button></span><span class="tb-p" aria-hidden="true"><i style="width:' + ((i + 1) / T.steps.length * 100) + '%"></i></span>';
     document.body.appendChild(bar); document.body.classList.add('has-tour');
+    document.addEventListener('keydown', function (e) {
+      if (e.altKey && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { var b = $('[data-tb="' + (e.key === 'ArrowRight' ? '1' : '-1') + '"]', bar); if (b) { e.preventDefault(); b.click(); } }
+    });
     bar.addEventListener('click', function (e) {
       var x = e.target.closest('[data-tb]'); if (!x) return;
       if (x.dataset.tb === 'x') { sessionStorage.removeItem('esc_tour'); bar.parentNode.removeChild(bar); document.body.classList.remove('has-tour'); return; }

@@ -50,7 +50,7 @@
   function wrap(x, t, cx, y, max, lh) { var w = t.split(' '), line = ''; w.forEach(function (word) { var tst = line ? line + ' ' + word : word; if (x.measureText(tst).width > max && line) { x.fillText(line, cx, y); line = word; y += lh; } else line = tst; }); x.fillText(line, cx, y); return y; }
   function png() {
     var v = vals(), W = 1200, H = 1560, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
-    return Promise.all([load(U.D + 'img/escudea-logo.webp'), load(U.D + 'img/estela/estela.svg'), load(U.D + 'img/deco/insignia.webp')]).then(function (im) {
+    return Promise.all([load(U.D + 'img/escudea-logo.webp'), load(U.D + 'img/estela/estrella.webp'), load(U.D + 'img/deco/insignia.webp')]).then(function (im) {
       x.fillStyle = '#FCF6EE'; x.fillRect(0, 0, W, H);
       x.fillStyle = '#DDF2A8'; x.beginPath(); x.moveTo(0, H - 150); x.bezierCurveTo(300, H - 230, 700, H - 110, W, H - 190); x.lineTo(W, H); x.lineTo(0, H); x.fill();
       x.fillStyle = '#BFE070'; x.beginPath(); x.moveTo(0, H - 90); x.bezierCurveTo(400, H - 150, 800, H - 60, W, H - 120); x.lineTo(W, H); x.lineTo(0, H); x.fill();
@@ -61,7 +61,7 @@
       x.fillStyle = '#14344B'; x.font = '800 32px Nunito, sans-serif'; x.fillText('Estela Manitos de Seda y el equipo de Escudea reconocen a:', W / 2, 540);
       x.fillStyle = '#C2E76B'; x.beginPath(); x.roundRect ? x.roundRect(140, 580, 920, 140, 40) : x.rect(140, 580, 920, 140); x.fill();
       x.fillStyle = '#14344B'; x.font = '900 76px Nunito, sans-serif'; x.fillText(v.n, W / 2, 675, 860);
-      x.drawImage(im[1], 120, 780, 330, 356);
+      x.drawImage(im[1], 150, 760, 240, 372);
       x.textAlign = 'left'; x.fillStyle = '#1E63A6'; x.font = '800 40px Nunito, sans-serif'; var y = wrap(x, 'Por su valentía durante su visita de vacunación.', 520, 850, 580, 52);
       x.fillStyle = '#4FA9A5'; x.font = '800 32px Nunito, sans-serif'; x.fillText('Cada pequeño paso merece celebrarse.', 520, y + 60);
       for (var i = 0; i < stars; i++) star(x, '#F2B705', 545 + i * 66, y + 135, 28);
