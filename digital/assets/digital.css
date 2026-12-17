@@ -1095,3 +1095,4 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 
 .certv .hero-m { top: 40%; width: 30%; }
 .certv .sigs span { white-space: normal; line-height: 1.2; display: grid; place-items: center; }
 .certv .sigs { padding-bottom: 17%; }
+@media (max-width: 760px) { .ph-hero .mascot.estela { width: 78px; top: -22px; } }
