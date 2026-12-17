@@ -14,7 +14,7 @@
     });
     cnt.textContent = list.length === 1 ? '1 vacuna' : list.length + ' vacunas';
     if (!list.length) {
-      grid.innerHTML = '<div class="card empty" style="grid-column:1/-1"><img src="' + U.D + 'img/escu/apunta.webp" alt="" width="201" height="156"><h2 style="font-size:24px">No encontramos esa vacuna</h2><p style="margin:8px 0 16px;color:var(--ink-2)">Revisa cómo la escribiste o pregúntale al equipo de Escudea.</p><a class="btn btn-lime btn-sm" target="_blank" rel="noopener" href="' + E.wa('Hola, quiero saber si tienen una vacuna.') + '">' + U.ico('whatsapp') + 'Preguntar por WhatsApp</a> <button type="button" class="btn btn-line btn-sm" data-clear>Ver todas</button></div>';
+      grid.innerHTML = '<div class="card empty" style="grid-column:1/-1"><img src="' + U.D + 'img/estela/estela.svg" alt="" width="840" height="906" style="width:120px"><h2 style="font-size:24px">No encontramos esa vacuna</h2><p style="margin:8px 0 16px;color:var(--ink-2)">Revisa cómo la escribiste o pregúntale al equipo de Escudea.</p><a class="btn btn-lime btn-sm" target="_blank" rel="noopener" href="' + E.wa('Hola, quiero saber si tienen una vacuna.') + '">' + U.ico('whatsapp') + 'Preguntar por WhatsApp</a> <button type="button" class="btn btn-line btn-sm" data-clear>Ver todas</button></div>';
       return;
     }
     grid.innerHTML = list.map(function (v) {

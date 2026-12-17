@@ -110,6 +110,16 @@ window.ESC = (function () {
         hist: [['15 oct', 'Influenza', 'Protección estacional', 'Domicilio']] }
     ],
 
+    /* Stickers del reconocimiento infantil */
+    STICKERS: [
+      { k: 'estrella', n: 'Estrella brillante', ico: 'star', c: '#F2B705' },
+      { k: 'corazon', n: 'Corazón valiente', ico: 'heart', c: '#F2789A' },
+      { k: 'escudo', n: 'Escudo protector', ico: 'shield', c: '#5D9FCB' },
+      { k: 'curita', n: 'Curita de colores', ico: 'bandage', c: '#8ECFCB' },
+      { k: 'sol', n: 'Sol de alegría', ico: 'sun', c: '#F5A524' },
+      { k: 'brillo', n: 'Brillo mágico', ico: 'sparkle', c: '#ACD05C' }
+    ],
+
     /* Empresa ficticia para Escudea Business. */
     BIZ: {
       empresa: 'Empresa Demo Caribe', campanas: [

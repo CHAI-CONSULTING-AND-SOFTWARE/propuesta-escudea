@@ -12,7 +12,7 @@
   }
   function render() {
     var m = cur, p = m.prox;
-    $('[data-carnet]').innerHTML = '<img class="lg" src="' + U.D + 'img/escudea-logo.webp" alt="Escudea" width="445" height="100"><h3>Carnet de vacunación</h3><img class="esc float" src="' + U.D + 'img/escu/telefono.webp" alt="" width="195" height="166">' +
+    $('[data-carnet]').innerHTML = '<img class="lg" src="' + U.D + 'img/escudea-logo.webp" alt="Escudea" width="445" height="100"><h3>Carnet de vacunación</h3><img class="esc float" src="' + U.D + 'img/estela/estela.svg" alt="" width="840" height="906">' +
       '<div class="who"><span class="av xl" style="background:' + m.c + '">' + m.ini + '</span><div><b>' + esc(m.n) + '<br>' + esc(m.ap) + '</b><small>' + esc(m.edad) + ' · ID de demostración: ' + esc(m.id) + '</small></div></div>' +
       '<div class="stats"><div class="first">' + U.ico('clipboard') + '<span><b>Registro</b>de muestra</span></div><div>' + U.ico('calendar') + '<span>Última vacuna<b>' + esc(m.hist[0][1]) + '</b>' + esc(m.hist[0][0]) + '</span></div><div>' + U.ico('shield') + '<span>Próxima dosis<b>' + esc(p.v) + '</b>' + esc(p.d === '—' ? 'Por definir' : p.d + ' ' + p.m) + '</span></div></div>';
     $('[data-next]').innerHTML = (p.d === '—' ? '<div class="dose"><span class="date">—</span><div><b>' + esc(p.v) + '</b><span>' + esc(p.det) + '</span></div></div>' :
@@ -34,7 +34,7 @@
     cur = E.FAM.find(function (m) { return m.k === b.dataset.k; });
     $$('.mem[data-k]', memBox).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render();
   });
-  var prefs = [['WhatsApp', 'Recordatorio de próximas dosis por WhatsApp', true], ['Correo electrónico', 'Resumen mensual de la familia', false], ['Campañas de temporada', 'Aviso cuando llegue la vacuna de influenza', true], ['Un día antes', 'Aviso el día anterior a cada cita', true]];
+  var prefs = [['WhatsApp de Estela', 'Recordatorio de citas y de dosis registradas y validadas', true], ['Correo electrónico', 'Resumen mensual de la familia', false], ['Campañas de temporada', 'Aviso cuando llegue la vacuna de influenza', true], ['Un día antes', 'Aviso el día anterior a cada cita', true]];
   $('[data-prefs]').innerHTML = prefs.map(function (p, i) {
     return '<div class="pref"><span id="pf' + i + '"><b>' + p[0] + '</b><small>' + p[1] + '</small></span><button type="button" class="sw" role="switch" aria-checked="' + p[2] + '" aria-labelledby="pf' + i + '"></button></div>';
   }).join('');

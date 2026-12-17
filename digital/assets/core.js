@@ -132,56 +132,70 @@
     rv.forEach(function (el, i) { if (!el.style.transitionDelay && el.dataset.rv) el.style.transitionDelay = (+el.dataset.rv * 80) + 'ms'; io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('is-in'); });
 
-  /* Escu: asistente por reglas (demostración) */
-  function escu(box) {
+  /* Estela Manitos de Seda: asistente por reglas (demostración) */
+  function estela(box) {
     var log = $('[data-log]', box), sug = $('[data-sug]', box), form = $('[data-form]', box), input = $('input', form);
     var BR = E.BR, ARS = E.ARS.map(function (a) { return a.n; });
     var wa = E.wa;
     var act = function (list) { return '<span class="act">' + list.map(function (a) { return '<a ' + (a[2] ? '' : 'target="_blank" rel="noopener" ') + 'href="' + esc(a[1]) + '">' + esc(a[0]) + '</a>'; }).join('') + '</span>'; };
-    var HOURS = 'Nuestro horario general es de lunes a viernes de 8:00 a. m. a 5:00 p. m. y sábados de 8:30 a. m. a 4:00 p. m. Los domingos cerramos. Puede variar por sucursal: confírmalo antes de tu visita.';
-    var START = ['¿Dónde están las sucursales?', '¿Cuáles son los horarios?', '¿Puedo vacunarme en casa?', '¿Trabajan con mi ARS?', '¿Cómo puedo agendar una cita?'];
+    var HOURS = 'Con gusto te cuento: abrimos de lunes a viernes de 8:00 a. m. a 5:00 p. m. y los sábados de 8:30 a. m. a 4:00 p. m. Los domingos descansamos. El horario puede variar por sucursal, así que te recomiendo confirmarlo antes de tu visita.';
+    var START = ['¿Dónde están las sucursales?', '¿Cuáles son los horarios?', '¿Qué aseguradoras aceptan?', 'Información sobre vacunas', 'Vacunación a domicilio', 'Quiero agendar una cita'];
+    var HUMAN = act([['Hablar con el equipo de Escudea', wa('Hola, Estela me indicó que les escribiera. Quisiera hablar con alguien del equipo.')]]);
     function answer(q) {
       var t = norm(q);
       if (/urgen|emergen|no respira|convuls|desmay|sangr|hinchaz|anafila/.test(t)) {
-        return { h: 'Si es una urgencia, ve de inmediato a la emergencia más cercana o llama al <b>9-1-1</b>. Yo no puedo atender urgencias.', s: START };
+        return { h: 'Si es una urgencia, por favor ve de inmediato a la emergencia más cercana o llama al <b>9-1-1</b>. Yo no puedo atender urgencias, pero aquí estaré cuando lo necesites.', s: START };
       }
-      if (/fiebre|alerg|reacci|efecto|sintom|dolor|enferm|medicament|dosis|esquema|que vacunas?|cual(es)? vacunas?|le toca|me toca|atrasad|puede vacunar|puedo vacunar|es segur|contraindic|diagnos|embarazad.*puedo/.test(t)) {
-        return { h: 'Esa pregunta la debe responder nuestro personal de salud. Yo no doy diagnósticos, no indico vacunas ni calculo dosis. Te paso con una enfermera de Escudea.' +
-          act([['Hablar con el personal de salud', wa('Hola, quiero hablar con una enfermera de Escudea.')]]) + '<span class="warn">No compartas datos personales ni de salud en este chat de demostración.</span>', s: ['¿Dónde están las sucursales?', '¿Cómo puedo agendar una cita?'] };
+      if (/fiebre|alerg|reacci|efecto|sintom|dolor|enferm|medicament|dosis|esquema|le toca|me toca|atrasad|puede vacunar|puedo vacunar|es segur|contraindic|diagnos|recomiend|cual(es)? (vacuna|me|le) (toca|pongo|pone)/.test(t)) {
+        return { h: 'Gracias por contarme. Esa pregunta la debe responder nuestro personal de salud, porque cada persona es diferente. Yo no hago diagnósticos ni recomendaciones médicas, pero te paso ahora mismo con una de nuestras enfermeras Manitos de Seda.' +
+          act([['Hablar con el personal de salud', wa('Hola, quiero hablar con una enfermera de Escudea.')]]) + '<span class="warn">Por favor, no compartas datos personales ni de salud en esta demostración.</span>', s: ['¿Dónde están las sucursales?', 'Quiero agendar una cita'] };
+      }
+      if (/persona|alguien|agente|asesor|representante|llamar|telefono|hablar con/.test(t)) {
+        return { h: '¡Claro que sí! Te paso con el equipo de atención de Escudea. Te responden por WhatsApp en horario de trabajo.' + HUMAN, s: START };
       }
       var ars = ARS.filter(function (a) { var k = norm(a).replace(/\bars\b|seguros|salud/g, '').trim(); return k && t.indexOf(k) > -1; });
       if (ars.length) {
-        return { h: 'Sí, <b>' + esc(ars[0]) + '</b> está en nuestra lista de aseguradoras. La cobertura depende de tu plan y queda <b>pendiente de validación</b>: Escudea la confirma antes de vacunar.' +
-          act([['Ver aseguradoras', D + 'aseguradoras/?ars=' + encodeURIComponent(ars[0]), 1], ['Agendar con mi ARS', D + 'agendar/?ars=' + encodeURIComponent(ars[0]), 1]]), s: ['¿Dónde están las sucursales?', '¿Cómo puedo agendar una cita?'] };
+        return { h: '¡Buenas noticias! <b>' + esc(ars[0]) + '</b> está en nuestra lista de aseguradoras. Lo que cubre depende de tu plan, así que la cobertura queda <b>pendiente de validación</b>: el equipo la confirma antes de vacunarte.' +
+          act([['Ver aseguradoras', D + 'aseguradoras/?ars=' + encodeURIComponent(ars[0]), 1], ['Agendar con mi ARS', D + 'agendar/?ars=' + encodeURIComponent(ars[0]), 1]]), s: ['¿Dónde están las sucursales?', 'Quiero agendar una cita'] };
+      }
+      if (/precio|cuesta|cuanto|costo|valor|pagar/.test(t)) {
+        return { h: 'El precio depende de la vacuna, la marca y tu seguro. El equipo te lo confirma por WhatsApp antes de tu visita, para que no haya sorpresas.' + act([['Preguntar por WhatsApp', wa('Hola, quiero saber el precio de una vacuna.')]]), s: ['¿Qué aseguradoras aceptan?', 'Quiero agendar una cita'] };
+      }
+      var alias = function (v) { var m = v.n.match(/\(([^)]+)\)/); return [norm(v.n.split(' (')[0])].concat(m ? [norm(m[1])] : [], v.n === 'Influenza' ? ['gripe'] : [], v.n === 'Herpes zóster' ? ['culebrilla'] : []); };
+      var vx = E.VAX.filter(function (v) { return alias(v).some(function (k) { return new RegExp('\\b' + k + '\\b').test(t); }) || v.b.some(function (b) { return t.indexOf(norm(b)) > -1; }); });
+      if (vx.length) {
+        var v = vx[0];
+        return { h: 'Te cuento sobre <b>' + esc(v.n) + '</b>: ' + esc(v.p) + ' Marcas que aplicamos: ' + esc(v.b.join(', ')) + '. Si es para ti o para alguien de tu familia, el personal de salud te confirma si corresponde.' +
+          act([['Ver vacunas', D + 'vacunas/?q=' + encodeURIComponent(v.n.split(' (')[0]), 1], ['Agendar ' + v.n.split(' (')[0], D + 'agendar/?vacuna=' + encodeURIComponent(v.n), 1]]), s: ['¿Qué aseguradoras aceptan?', 'Quiero agendar una cita'] };
       }
       var br = BR.filter(function (b) { var k = norm(b.n).replace(/ \d+$/, ''); return t.indexOf(k) > -1; });
       if (!br.length && /domingo oeste|\bsdo\b/.test(t)) br = BR.filter(function (b) { return b.z === 'Santo Domingo Oeste'; });
       if (!br.length && /domingo este|\bsde\b/.test(t)) br = BR.filter(function (b) { return b.z === 'Santo Domingo Este'; });
       if (br.length) {
-        return { h: br.map(function (b) { return '<b>Escudea ' + esc(b.n) + '</b><br>' + esc(b.a) + '.' + act([['Cómo llegar', b.m], ['Agendar aquí', D + 'agendar/?sucursal=' + b.k, 1]]); }).join('<br><br>'), s: ['¿Cuáles son los horarios?', '¿Trabajan con mi ARS?'] };
+        return { h: br.map(function (b) { return 'Aquí te espero: <b>Escudea ' + esc(b.n) + '</b><br>' + esc(b.a) + '.' + act([['Cómo llegar', b.m], ['Agendar aquí', D + 'agendar/?sucursal=' + b.k, 1]]); }).join('<br><br>'), s: ['¿Cuáles son los horarios?', '¿Qué aseguradoras aceptan?'] };
       }
       if (/sucursal|donde|queda|cerca|ubicac|direcci|local|sector/.test(t)) {
-        return { h: 'Tenemos 8 sucursales:<br><b>Distrito Nacional:</b> Piantini, Bella Vista 307, Sarasota 100, Arroyo Hondo y Patio Colombia.<br><b>Santo Domingo Oeste:</b> Alameda y Luperón.<br><b>Santo Domingo Este:</b> San Isidro.' + act([['Ver sucursales y mapas', D + 'sucursales/', 1]]), s: BR.map(function (b) { return b.n; }) };
+        return { h: 'Tenemos 8 sucursales para estar cerquita de ti:<br><b>Distrito Nacional:</b> Piantini, Bella Vista 307, Sarasota 100, Arroyo Hondo y Patio Colombia.<br><b>Santo Domingo Oeste:</b> Alameda y Luperón.<br><b>Santo Domingo Este:</b> San Isidro.<br>¿Cuál te queda mejor?' + act([['Ver sucursales y mapas', D + 'sucursales/', 1]]), s: BR.map(function (b) { return b.n; }) };
       }
       if (/seguro|\bars\b|asegura|cubre|cobertura/.test(t)) {
-        return { h: 'Trabajamos con ' + ARS.length + ' aseguradoras, entre ellas Humano, ARS Universal, SeNaSa, ARS Reservas, SURA y Mapfre Salud. ¿Cuál tienes?', s: ['Humano', 'SeNaSa', 'Universal', 'Mapfre', 'SURA'] };
+        return { h: 'Trabajamos con ' + ARS.length + ' aseguradoras, entre ellas Humano, ARS Universal, SeNaSa, ARS Reservas, SURA y Mapfre Salud. ¿Cuál tienes tú?', s: ['Humano', 'SeNaSa', 'Universal', 'Mapfre', 'SURA'] };
       }
       if (/casa|domicilio|visita|hogar/.test(t)) {
-        return { h: 'Sí, vamos a tu casa con personal calificado y la vacuna en su cadena de frío. Elige "A domicilio" al agendar y te confirmamos día y hora.' + act([['Agendar a domicilio', D + 'agendar/?donde=domicilio', 1]]), s: ['¿Cuáles son los horarios?', '¿Trabajan con mi ARS?'] };
+        return { h: '¡Claro! Vamos a tu casa con una enfermera Manitos de Seda y la vacuna en su cadena de frío. Elige "A domicilio" al agendar y el equipo te confirma el día y la hora.' + act([['Solicitar vacunación a domicilio', D + 'agendar/?donde=domicilio', 1]]), s: ['¿Cuáles son los horarios?', '¿Qué aseguradoras aceptan?'] };
       }
       if (/empresa|oficina|jornada|emplead|colaborador|corporativ/.test(t)) {
-        return { h: 'Llevamos jornadas de vacunación a tu empresa, con factura a la empresa o a la ARS y constancia por colaborador.' + act([['Conocer Escudea Business', D + 'business/', 1]]), s: ['¿Trabajan con mi ARS?', '¿Cuáles son los horarios?'] };
+        return { h: 'Para empresas tenemos Escudea Business: jornadas de vacunación en tu empresa, factura a la empresa o a la ARS y constancia por colaborador.' + act([['Conocer Escudea Business', D + 'business/', 1]]), s: ['¿Qué aseguradoras aceptan?', 'Quiero hablar con una persona'] };
       }
-      if (/horario|\bhoras?\b|\babre|\bcierra|sabado|domingos?\b|feriado/.test(t)) return { h: HOURS, s: ['¿Dónde están las sucursales?', '¿Cómo puedo agendar una cita?'] };
-      if (/precio|cuesta|cuanto|costo|valor|pagar/.test(t)) {
-        return { h: 'El precio depende de la vacuna, la marca y tu seguro. Te lo confirmamos por WhatsApp antes de tu visita.' + act([['Preguntar por WhatsApp', wa('Hola, quiero saber el precio de una vacuna.')]]), s: ['¿Trabajan con mi ARS?', '¿Cómo puedo agendar una cita?'] };
-      }
+      if (/horario|\bhoras?\b|\babre|\bcierra|sabado|domingos?\b|feriado/.test(t)) return { h: HOURS, s: ['¿Dónde están las sucursales?', 'Quiero agendar una cita'] };
       if (/agend|\bcitas?\b|reserv|turno/.test(t)) {
-        return { h: '¡Claro! Agenda en 5 pasos: para quién, vacuna, sucursal o domicilio, ARS y resumen.' + act([['Agendar ahora', D + 'agendar/', 1]]), s: ['¿Dónde están las sucursales?', '¿Cuáles son los horarios?'] };
+        return { h: '¡Qué bueno! Te acompaño en 5 pasitos: para quién es, la vacuna, sucursal o domicilio, tu ARS y el resumen.' + act([['Empezar a agendar', D + 'agendar/', 1]]), s: ['¿Dónde están las sucursales?', '¿Cuáles son los horarios?'] };
       }
-      if (/^(hola|buen|saludo|hey|klk|que tal)/.test(t)) return { h: '¡Hola! Soy Escu. ¿En qué te ayudo?', s: START };
-      if (/gracias/.test(t)) return { h: '¡Con gusto! Aquí estoy para lo que necesites.', s: START };
-      return { h: 'Todavía no tengo esa respuesta. El equipo de Escudea te puede ayudar por WhatsApp.' + act([['Escribir a Escudea', wa('Hola, tengo una pregunta.')]]), s: START };
+      if (/vacuna|inyecc|influenza|gripe/.test(t)) {
+        return { h: 'Con mucho gusto. Aplicamos vacunas para bebés, niños, adolescentes, adultos, adultos mayores y embarazadas. Puedes buscarlas por su nombre común y debajo verás las marcas. ¿Sobre cuál quieres saber?' + act([['Ver el catálogo de vacunas', D + 'vacunas/', 1]]), s: ['Influenza', 'Neumococo', 'Rotavirus', 'Herpes zóster', 'VPH'] };
+      }
+      if (/^(hola|buen|saludo|hey|klk|que tal|saludos)/.test(t)) return { h: '¡Hola! Qué alegría saludarte. ¿En qué te puedo ayudar hoy?', s: START };
+      if (/gracias/.test(t)) return { h: '¡Con mucho gusto! Para eso estamos. Cuídate mucho.', s: START };
+      return { h: 'Disculpa, todavía no tengo esa respuesta. Para no dejarte esperando, te paso con el equipo de Escudea.' + HUMAN, s: START };
     }
     function add(cls, html, text) {
       var m = document.createElement('div'); m.className = 'msg ' + cls;
@@ -197,16 +211,16 @@
       q = String(q).trim().slice(0, 200);
       if (!q || busy) return; busy = true;
       add('msg-u', null, q);
-      var ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>'; ty.setAttribute('aria-label', 'Escu está escribiendo');
+      var ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>'; ty.setAttribute('aria-label', 'Estela está escribiendo');
       log.appendChild(ty); log.scrollTop = log.scrollHeight;
       setTimeout(function () { ty.remove(); var r = answer(q); add('msg-e', r.h); chips(r.s); busy = false; }, reduce ? 0 : 650);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); input.value = ''; });
-    add('msg-e', '¡Hola! Soy <b>Escu</b>, el asistente de Escudea. Te ayudo con sucursales, horarios, aseguradoras, vacunación a domicilio y citas. ¿Qué necesitas?');
+    add('msg-e', '¡Hola! Soy <b>Estela Manitos de Seda</b>, tu asistente virtual de Escudea. Estoy aquí para acompañarte y ayudarte a cuidar de quienes más amas. ¿En qué puedo ayudarte hoy?');
     chips(START);
     return { ask: ask };
   }
 
-  window.UI = { $: $, $$: $$, esc: esc, ico: ico, norm: norm, img: img, qp: qp, toast: toast, tabs: tabs, Sel: Sel, escu: escu, reduce: reduce, D: D, R: R };
+  window.UI = { $: $, $$: $$, esc: esc, ico: ico, norm: norm, img: img, qp: qp, toast: toast, tabs: tabs, Sel: Sel, estela: estela, reduce: reduce, D: D, R: R };
   document.documentElement.classList.remove('no-js');
 })();

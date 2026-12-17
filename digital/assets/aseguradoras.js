@@ -6,7 +6,7 @@
     var list = E.ARS.filter(function (a) { return !t || U.norm(a.n).indexOf(t) > -1; });
     g.innerHTML = list.map(function (a) {
       return '<button type="button" class="ars-b" aria-pressed="' + (sel === a.n) + '" data-n="' + esc(a.n) + '"><img src="' + U.img('assets/ars/' + a.img) + '" alt="' + esc(a.n) + '" width="150" height="110"></button>';
-    }).join('') || '<div class="empty" style="grid-column:1/-1"><img src="' + U.D + 'img/escu/apunta.webp" alt="" width="201" height="156"><h2 style="font-size:22px">No encontramos esa aseguradora</h2><p style="margin:8px 0 14px;color:var(--ink-2)">Puede que la conozcamos con otro nombre. Pregúntale al equipo de Escudea.</p><a class="btn btn-lime btn-sm" target="_blank" rel="noopener" href="' + E.wa('Hola, ¿trabajan con mi ARS?') + '">' + U.ico('whatsapp') + 'Preguntar por WhatsApp</a></div>';
+    }).join('') || '<div class="empty" style="grid-column:1/-1"><img src="' + U.D + 'img/estela/estela.svg" alt="" width="840" height="906" style="width:120px"><h2 style="font-size:22px">No encontramos esa aseguradora</h2><p style="margin:8px 0 14px;color:var(--ink-2)">Puede que la conozcamos con otro nombre. Pregúntale al equipo de Escudea.</p><a class="btn btn-lime btn-sm" target="_blank" rel="noopener" href="' + E.wa('Hola, ¿trabajan con mi ARS?') + '">' + U.ico('whatsapp') + 'Preguntar por WhatsApp</a></div>';
   }
   function show() {
     var a = E.ARS.find(function (x) { return x.n === sel; });

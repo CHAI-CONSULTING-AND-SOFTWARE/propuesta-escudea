@@ -31,7 +31,7 @@
     var occ = [72, 58, 85, 40, 66, 91, 54, 47][i];
     return '<div class="card k"><small>' + U.ico('building') + esc(b.n) + '</small><b>' + occ + ' %</b><span>Ocupación de agenda de hoy</span><div class="bar" style="grid-template-columns:1fr;margin-top:10px"><div><i style="width:' + occ + '%"></i></div></div></div>';
   }).join('');
-  var SOL = [['home', 'Domicilio · Los Prados', 'Influenza para 3 personas', 'Nueva'], ['briefcase', 'Empresa · 120 colaboradores', 'Jornada de influenza y plan anual', 'En contacto'], ['message', 'Consulta · precio Shingrix', 'Desde el asistente Escu', 'Respondida'], ['home', 'Domicilio · Naco', 'Adulto mayor · neumococo', 'Nueva']];
+  var SOL = [['home', 'Domicilio · Los Prados', 'Influenza para 3 personas', 'Nueva'], ['briefcase', 'Empresa · 120 colaboradores', 'Jornada de influenza y plan anual', 'En contacto'], ['message', 'Consulta · precio Shingrix', 'Desde el asistente Estela', 'Respondida'], ['home', 'Domicilio · Naco', 'Adulto mayor · neumococo', 'Nueva']];
   $('[data-asol]').innerHTML = SOL.map(function (s, i) {
     return '<div class="alert info">' + U.ico(s[0]) + '<div><b>' + esc(s[1]) + '</b><small>' + esc(s[2]) + '</small></div><div style="display:flex;gap:8px;align-items:center"><span class="pill" data-st="' + i + '">' + s[3] + '</span><button type="button" class="btn btn-line btn-xs" data-adv="' + i + '">Avanzar estado</button></div></div>';
   }).join('');

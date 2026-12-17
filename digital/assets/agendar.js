@@ -11,16 +11,16 @@
   var etapa = function () { return E.ETAPAS.find(function (s) { return s.k === st.para; }); };
   var branch = function () { return E.BR.find(function (b) { return b.k === st.suc; }); };
   var STEPS = [
-    { t: 'Para quién', d: 'Elige quién se va a vacunar.', ico: 'users', tip: 'Si vas a vacunar a varias personas, agenda una y en WhatsApp le dices al equipo que vienen más.',
+    { t: 'Para quién', d: 'Elige quién se va a vacunar.', ico: 'users', tipT: 'Estela te acompaña', tip: '¿Vas a vacunar a varias personas? Agenda una y en WhatsApp le cuentas al equipo quiénes vienen. Nosotros coordinamos el resto.',
       sum: function () { var s = etapa(); return s ? s.n + ' (' + s.a + ')' : 'Pendiente'; }, ok: function () { return !!st.para; }, err: 'Elige para quién es la cita.' },
-    { t: 'Vacuna', d: 'Elige la vacuna o pide asesoría.', ico: 'syringe', tip: '¿No sabes cuál toca? Elige "Quiero asesoría" y el personal de salud te orienta según el carnet.',
+    { t: 'Vacuna', d: 'Elige la vacuna o pide asesoría.', ico: 'syringe', tipT: 'Estamos aquí para ayudarte', tip: 'Si no sabes cuál vacuna toca, elige «Quiero asesoría». Una enfermera Manitos de Seda revisa el carnet y te orienta.',
       sum: function () { return st.vac === 'asesoria' ? 'Asesoría' : st.vac || 'Pendiente'; }, ok: function () { return !!st.vac; }, err: 'Elige una vacuna o la opción de asesoría.' },
-    { t: 'Sucursal o domicilio', d: 'Dinos dónde prefieres vacunarte.', ico: 'pin', tip: 'Para domicilio solo te pedimos el sector. La dirección completa la coordinas con Escudea por WhatsApp.',
+    { t: 'Sucursal o domicilio', d: 'Dinos dónde prefieres vacunarte.', ico: 'pin', tipT: 'Permítenos ayudarte a coordinar tu vacunación', tip: 'Para domicilio solo necesitamos el sector. La dirección completa la coordinas con el equipo por WhatsApp.',
       sum: function () { return st.modo === 'domicilio' ? 'A domicilio' + (st.sector ? ' · ' + st.sector : '') : branch() ? 'Sucursal ' + branch().n : 'Pendiente'; },
       ok: function () { return st.modo === 'domicilio' ? st.sector.trim().length > 1 : !!st.suc; }, err: function () { return st.modo === 'domicilio' ? 'Escribe tu sector o zona.' : 'Elige una sucursal o la opción a domicilio.'; } },
-    { t: 'Aseguradora', d: 'Opcional: dinos si usarás tu ARS.', ico: 'shield', tip: 'Elegir tu ARS no confirma la cobertura. Escudea la valida antes de vacunarte, según tu plan.',
+    { t: 'Aseguradora', d: 'Opcional: dinos si usarás tu ARS.', ico: 'shield', tipT: 'Sin sorpresas con tu ARS', tip: 'Elegir tu ARS no confirma la cobertura. El equipo la valida antes de vacunarte, según tu plan.',
       sum: function () { return st.ars === 'sin' ? 'Sin ARS' : st.ars ? st.ars + ' · pendiente de validación' : 'Opcional'; }, ok: function () { return true; } },
-    { t: 'Resumen', d: 'Revisa y confirma por WhatsApp.', ico: 'clipboard', tip: 'Al confirmar se abre el WhatsApp real de Escudea con tu mensaje listo. Tú decides si lo envías.',
+    { t: 'Resumen', d: 'Revisa y confirma por WhatsApp.', ico: 'clipboard', tipT: 'Tu próxima visita está en buenas manos', tip: 'Al confirmar se abre el WhatsApp real de Escudea con tu mensaje listo. Tú decides cuándo enviarlo.',
       sum: function () { return 'Confirmación por WhatsApp'; }, ok: function () { return true; } }
   ];
   var ol = $('[data-steps]'), body = $('[data-wz-b]'), errEl = $('[data-wz-err]');
@@ -45,7 +45,7 @@
   }
   function render(focus) {
     var s = STEPS[cur]; errEl.textContent = '';
-    $('[data-wz-t]').textContent = s.t; $('[data-wz-d]').textContent = s.d; $('[data-tip]').textContent = s.tip;
+    $('[data-wz-t]').textContent = s.t; $('[data-wz-d]').textContent = s.d; $('[data-tip]').textContent = s.tip; $('[data-tip-t]').textContent = s.tipT;
     $('.wz-h > .ic use').setAttribute('href', '#i-' + s.ico);
     var h = '';
     if (cur === 0) {
