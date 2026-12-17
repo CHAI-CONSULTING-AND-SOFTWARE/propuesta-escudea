@@ -47,6 +47,8 @@
       });
       wa.href = WA + encodeURIComponent('Hola, quiero agendar vacunas para ' + d.msg);
       carnet.classList.remove('swap'); void carnet.offsetWidth; carnet.classList.add('swap');
+      var q = document.querySelector('#reserva [name="quien"]'), order = ['bebe', 'nino', 'adolescente', 'adulto', 'mayor', 'embarazada'];
+      if (q) { q.selectedIndex = order.indexOf(b.dataset.who); q.dispatchEvent(new Event('change')); }
     });
   });
 

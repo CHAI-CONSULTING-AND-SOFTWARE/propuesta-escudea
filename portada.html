@@ -66,9 +66,9 @@
   <section class="actions" aria-labelledby="t-book">
     <form class="wrap actions-in" id="reserva">
       <h2 id="t-book">Agenda en un minuto</h2>
-      <label>¿Para quién?<select name="quien"><option>Mi bebé</option><option>Mi niño</option><option>Un adolescente</option><option>Para mí</option><option>Un adulto mayor</option><option>Mi embarazo</option></select></label>
-      <label>¿Qué vacuna?<select name="vacuna"><option>No sé, oriéntenme</option><option>Influenza</option><option>Hexavalente</option><option>Pentavalente</option><option>Neumococo</option><option>Rotavirus</option><option>Varicela</option><option>Triple viral (SRP)</option><option>DPT y polio</option><option>TDAP</option><option>Virus del papiloma (VPH)</option><option>Virus sincicial respiratorio</option><option>Herpes zóster</option></select></label>
-      <label>¿Dónde?<select name="donde"><option>A domicilio</option><option>Piantini</option><option>Bella Vista 307</option><option>Sarasota 100</option><option>Arroyo Hondo</option><option>Alameda</option><option>Luperón</option><option>Patio Colombia</option><option>San Isidro</option></select></label>
+      <label>¿Para quién?<select data-dd name="quien"><option>Mi bebé</option><option>Mi niño</option><option>Un adolescente</option><option>Para mí</option><option>Un adulto mayor</option><option>Mi embarazo</option></select></label>
+      <label>¿Qué vacuna?<select data-dd name="vacuna"><option>No sé, oriéntenme</option><option>Influenza</option><option>Hexavalente</option><option>Pentavalente</option><option>Neumococo</option><option>Rotavirus</option><option>Varicela</option><option>Triple viral (SRP)</option><option>DPT y polio</option><option>TDAP</option><option>Virus del papiloma (VPH)</option><option>Virus sincicial respiratorio</option><option>Herpes zóster</option></select></label>
+      <label>¿Dónde?<select data-dd name="donde"><option>A domicilio</option><option>Piantini</option><option>Bella Vista 307</option><option>Sarasota 100</option><option>Arroyo Hondo</option><option>Alameda</option><option>Luperón</option><option>Patio Colombia</option><option>San Isidro</option></select></label>
       <button class="btn btn-lime" type="submit">Agendar</button>
     </form>
   </section>
@@ -188,8 +188,8 @@
         <p>Te respondemos el mismo día hábil.</p>
         <label>Empresa<input name="empresa" required autocomplete="organization"></label>
         <label>Tu nombre y cargo<input name="contacto" required autocomplete="name"></label>
-        <label>Cantidad de empleados<select name="empleados"><option>Menos de 25</option><option>25 a 100</option><option>100 a 500</option><option>Más de 500</option></select></label>
-        <label>Qué vacunas<select name="vacunas"><option>Influenza</option><option>Hepatitis B</option><option>Tétanos (TDAP)</option><option>Plan anual completo</option></select></label>
+        <label>Cantidad de empleados<select data-dd name="empleados"><option>Menos de 25</option><option>25 a 100</option><option>100 a 500</option><option>Más de 500</option></select></label>
+        <label>Qué vacunas<select data-dd name="vacunas"><option>Influenza</option><option>Hepatitis B</option><option>Tétanos (TDAP)</option><option>Plan anual completo</option></select></label>
         <button class="btn btn-lime btn-block" type="submit">Quiero mi cotización</button>
       </form>
     </div>
@@ -247,6 +247,7 @@
   <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.6 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
 </a>
 
+<script src="assets/dropdown.js"></script>
 <script src="assets/v3.js"></script>
 </body>
 </html>
