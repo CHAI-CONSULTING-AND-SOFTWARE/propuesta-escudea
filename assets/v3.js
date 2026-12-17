@@ -16,18 +16,18 @@
       ['TDAP', 'Boostrix, Adacel'], ['Influenza', 'Influvac Tri, Vaxigrip'], ['Virus sincicial respiratorio', 'Abrysvo, protege al bebé']] }
   };
   var VAX = [
-    { n: 'Influenza', f: 'todas', tag: ['ninos', 'Toda la familia'], p: 'Desde los 6 meses, cada temporada.', b: 'Influvac Tri, Vaxigrip' },
-    { n: 'Hexavalente', f: 'bebes', tag: ['bebes', 'Bebés'], p: 'Seis protecciones en una vacuna.', b: 'Infanrix Hexa, Hexaxim' },
-    { n: 'Pentavalente', f: 'bebes', tag: ['bebes', 'Bebés'], p: 'Cinco protecciones en una aplicación.', b: 'Pentaxim' },
-    { n: 'Neumococo', f: 'bebes adultos', tag: ['bebes', 'Bebés y +50'], p: 'Contra neumonía y meningitis.', b: 'Prevenar 20, Prevenar 13' },
-    { n: 'Rotavirus', f: 'bebes', tag: ['bebes', 'Bebés'], p: 'Gotas por la boca contra la diarrea grave.', b: 'Rotarix, RotaTeq' },
-    { n: 'Varicela', f: 'ninos', tag: ['ninos', 'Niños'], p: 'Desde el primer año de vida.', b: 'Varilrix, Varivax' },
-    { n: 'Triple viral (SRP)', f: 'ninos', tag: ['ninos', 'Niños'], p: 'Sarampión, rubéola y paperas.', b: 'Priorix' },
-    { n: 'DPT y polio', f: 'ninos', tag: ['ninos', 'Niños'], p: 'Refuerzo de difteria, tos ferina, tétanos y polio.', b: 'Tetraxim' },
-    { n: 'TDAP', f: 'adolescentes adultos embarazo', tag: ['adolescentes', 'Adolescentes y adultos'], p: 'Tétanos, difteria y tos ferina.', b: 'Boostrix, Adacel' },
-    { n: 'Virus del papiloma (VPH)', f: 'adolescentes adultos', tag: ['adolescentes', 'Adolescentes'], p: 'Previene el VPH. Dos o tres dosis.', b: 'Gardasil 9' },
-    { n: 'Virus sincicial respiratorio', f: 'embarazo adultos', tag: ['embarazo', 'Embarazo y +60'], p: 'En el embarazo protege al bebé desde que nace.', b: 'Abrysvo' },
-    { n: 'Herpes zóster', f: 'adultos', tag: ['adultos', 'Desde los 50'], p: 'Contra la culebrilla.', b: 'Shingrix' }
+    { n: 'Influenza', img: 't-escudea4.webp', f: 'todas', tag: ['ninos', 'Toda la familia'], p: 'Desde los 6 meses, cada temporada.', b: 'Influvac Tri, Vaxigrip' },
+    { n: 'Hexavalente', img: 't-vacunas-bebes-asesoria-escudea.webp', f: 'bebes', tag: ['bebes', 'Bebés'], p: 'Seis protecciones en una vacuna.', b: 'Infanrix Hexa, Hexaxim' },
+    { n: 'Pentavalente', img: 't-vacunas-bebes-asesoria-escudea.webp', f: 'bebes', tag: ['bebes', 'Bebés'], p: 'Cinco protecciones en una aplicación.', b: 'Pentaxim' },
+    { n: 'Neumococo', img: 't-vacunas-adultos-mayores-asesoria-escudea.webp', f: 'bebes adultos', tag: ['bebes', 'Bebés y +50'], p: 'Contra neumonía y meningitis.', b: 'Prevenar 20, Prevenar 13' },
+    { n: 'Rotavirus', img: 't-vacunas-bebes-asesoria-escudea.webp', f: 'bebes', tag: ['bebes', 'Bebés'], p: 'Gotas por la boca contra la diarrea grave.', b: 'Rotarix, RotaTeq' },
+    { n: 'Varicela', img: 't-vacunas-ninos-asesoria-escudea.webp', f: 'ninos', tag: ['ninos', 'Niños'], p: 'Desde el primer año de vida.', b: 'Varilrix, Varivax' },
+    { n: 'Triple viral (SRP)', img: 't-vacunas-ninos-asesoria-escudea.webp', f: 'ninos', tag: ['ninos', 'Niños'], p: 'Sarampión, rubéola y paperas.', b: 'Priorix' },
+    { n: 'DPT y polio', img: 't-vacunas-ninos-asesoria-escudea.webp', f: 'ninos', tag: ['ninos', 'Niños'], p: 'Refuerzo de difteria, tos ferina, tétanos y polio.', b: 'Tetraxim' },
+    { n: 'TDAP', img: 't-vacunas-adolescentes-asesoria-escudea.webp', f: 'adolescentes adultos embarazo', tag: ['adolescentes', 'Adolescentes y adultos'], p: 'Tétanos, difteria y tos ferina.', b: 'Boostrix, Adacel' },
+    { n: 'Virus del papiloma (VPH)', img: 't-vacunas-adolescentes-asesoria-escudea.webp', f: 'adolescentes adultos', tag: ['adolescentes', 'Adolescentes'], p: 'Previene el VPH. Dos o tres dosis.', b: 'Gardasil 9' },
+    { n: 'Virus sincicial respiratorio', img: '1.jpg', f: 'embarazo adultos', tag: ['embarazo', 'Embarazo y +60'], p: 'En el embarazo protege al bebé desde que nace.', b: 'Abrysvo' },
+    { n: 'Herpes zóster', img: 't-vacunas-adultos-mayores-asesoria-escudea.webp', f: 'adultos', tag: ['adultos', 'Desde los 50'], p: 'Contra la culebrilla.', b: 'Shingrix' }
   ];
 
   // quién se vacuna
@@ -52,27 +52,53 @@
     });
   });
 
-  // vacunas con filtro
-  var box = document.querySelector('[data-cards]');
+  // vacunas: lista + detalle
+  var vxL = document.querySelector('[data-vx-l]'), vxD = document.querySelector('[data-vx-d]'), vxCur = null;
+  function vxShow(v, li) {
+    vxCur = v;
+    [].forEach.call(vxL.querySelectorAll('.vx-i'), function (x) { x.setAttribute('aria-pressed', x === li ? 'true' : 'false'); });
+    var brands = v.b.split(', ').map(function (m) { return '<li>' + m + '</li>'; }).join('');
+    vxD.innerHTML =
+      '<div class="vx-ph"><img src="assets/img/' + v.img + '" alt="" width="600" height="400"></div>' +
+      '<div class="vx-tx"><span class="tag t-' + v.tag[0] + '">' + v.tag[1] + '</span>' +
+      '<h3>' + v.n + '</h3><p>' + v.p + '</p>' +
+      '<p class="vx-mk">Marcas que aplicamos</p><ul class="vx-br">' + brands + '</ul>' +
+      '<ul class="vx-wh"><li>En nuestras 8 sucursales o en tu casa</li><li>Aplicada por enfermeras de pediatría</li><li>Te recordamos la próxima dosis por WhatsApp</li></ul>' +
+      '<div class="vx-ac"><a class="btn btn-lime" href="#reserva" data-vx-go>Agendar ' + (v.n.length > 14 ? 'esta vacuna' : v.n) + '</a>' +
+      '<a class="btn btn-ghost-dark" target="_blank" rel="noopener" href="' + WA + encodeURIComponent('Hola, ¿cuál es el precio de la vacuna ' + v.n + ' y si mi ARS la cubre?') + '">Precio y ARS</a></div></div>';
+    vxD.classList.remove('pop'); void vxD.offsetWidth; vxD.classList.add('pop');
+  }
   function render(f) {
-    box.innerHTML = '';
-    VAX.filter(function (v) { return f === 'todas' || v.f === 'todas' || v.f.split(' ').indexOf(f) > -1; }).forEach(function (v) {
-      var a = document.createElement('article'); a.className = 'card';
-      var tg = document.createElement('span'); tg.className = 'tag t-' + v.tag[0]; tg.textContent = v.tag[1];
-      var h = document.createElement('h3'); h.textContent = v.n;
-      var p = document.createElement('p'); p.textContent = v.p;
-      var br = document.createElement('p'); br.className = 'brands'; br.innerHTML = '<b>Marcas:</b> '; br.appendChild(document.createTextNode(v.b));
-      var btn = document.createElement('a'); btn.className = 'btn'; btn.textContent = 'Agendar';
-      btn.href = WA + encodeURIComponent('Hola, quiero agendar la vacuna ' + v.n);
-      [tg, h, p, br, btn].forEach(function (e) { a.appendChild(e); });
-      box.appendChild(a);
+    vxL.innerHTML = '';
+    var list = VAX.filter(function (v) { return f === 'todas' || v.f === 'todas' || v.f.split(' ').indexOf(f) > -1; });
+    list.forEach(function (v) {
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'vx-i'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="vx-n"></span><span class="vx-b"></span>';
+      b.querySelector('.vx-n').textContent = v.n; b.querySelector('.vx-b').textContent = v.b;
+      b.addEventListener('click', function () {
+        vxShow(v, b);
+        if (matchMedia('(max-width:820px)').matches) { var r = vxD.getBoundingClientRect(); if (r.top < 70 || r.top > innerHeight * .6) vxD.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+      li.appendChild(b); vxL.appendChild(li);
     });
+    var keep = vxCur && list.indexOf(vxCur) > -1 ? list.indexOf(vxCur) : 0;
+    vxShow(list[keep], vxL.querySelectorAll('.vx-i')[keep]);
   }
   render('todas');
+  vxD.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-vx-go]')) return;
+    e.preventDefault();
+    var sel = document.querySelector('#reserva [name="vacuna"]');
+    [].forEach.call(sel.options, function (o, i) { if (o.text === vxCur.n) sel.selectedIndex = i; });
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    document.getElementById('reserva').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   document.querySelectorAll('[data-f]').forEach(function (c) {
     c.addEventListener('click', function () {
       document.querySelectorAll('[data-f]').forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
       render(c.dataset.f);
+      c.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     });
   });
 
