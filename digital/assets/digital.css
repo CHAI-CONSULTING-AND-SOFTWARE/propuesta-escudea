@@ -1775,3 +1775,4 @@ h1 { font-size: clamp(30px, 4.6vw, 60px); }
 }
 @media (min-width: 1025px) { .h-ph { aspect-ratio: 1.2; } }
 .kicker { color: #2F6E96; } .kicker.lime { color: var(--lime); } .qa .ic, .mf-list .ic, .way2 h3 .ic { color: #3D7FA8; }
+@media (max-width: 1024px) { .h-tx { margin-bottom: 22px; } }
