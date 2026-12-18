@@ -61,6 +61,7 @@
   });
   show(0);
 
+  if ($('[data-ars-l]')) (function () {
   /* aseguradoras */
   var al = $('[data-ars-l]'), msg = $('[data-ars-msg]'), q = $('[data-ars-q]');
   function renderArs() {
@@ -80,6 +81,8 @@
   q.addEventListener('input', renderArs);
   renderArs();
 
+  })();
+
   /* testimonios */
   var tr = $('[data-tst-track]'), dots = $('[data-tst-dots]');
   tr.innerHTML = E.TESTI.map(function (t) {
@@ -94,9 +97,11 @@
   $('[data-tst-n]').addEventListener('click', function () { go(cur() + 1); });
   tr.addEventListener('scroll', function () { var c = cur(); $$('button', dots).forEach(function (b, i) { if (i === c) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }, { passive: true });
 
+  if ($('[data-br-row]')) (function () {
   /* sucursales */
   $('[data-br-row]').innerHTML = E.BR.slice(0, 4).map(function (b, i) {
     return '<a class="br-c" href="' + U.D + 'sucursales/?s=' + b.k + '" data-rv="' + i + '"><img src="' + U.img(b.img) + '" alt="Fachada de Escudea ' + U.esc(b.n) + '" width="401" height="386" loading="lazy"><div class="tx">' + U.ico('pin') + '<span><b>' + U.esc(b.n) + '</b><small>' + U.esc(b.a.split(',')[0]) + '</small></span><span class="go">' + U.ico('chev-right') + '</span></div></a>';
   }).join('') + '<div class="br-more">' + U.ico('pin') + '<b>¿Buscas otra sucursal?</b><a class="btn btn-lime btn-sm" href="' + U.D + 'sucursales/">Explora las 8 sucursales' + U.ico('arrow-right') + '</a></div>';
   $$('[data-br-row] [data-rv]').forEach(function (el) { el.classList.add('is-in'); });
+  })();
 })();
