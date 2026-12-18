@@ -1874,3 +1874,5 @@ h1 { font-size: clamp(30px, 4.6vw, 60px); }
   .dk-by { text-align: left; }
 }
 .dk-s { min-height: min(calc(100vh - 74px), 920px); }
+
+.dk-q { margin: -2px 0 10px; font: 800 15px var(--f-t); color: var(--lime); } .dk-plan.rec .dk-q { color: #4C6B17; }
