@@ -263,7 +263,7 @@
     bar.className = 'tour-bar'; bar.setAttribute('aria-label', 'Recorrido de presentación');
     bar.innerHTML = '<span class="tb-k">' + ico('play') + T.n + '</span><span class="tb-s">Paso ' + (i + 1) + ' de ' + T.steps.length + ': <b>' + esc(T.steps[i][0]) + '</b></span>' +
       '<span class="tb-a">' + (i ? '<button type="button" data-tb="-1">' + ico('arrow-left') + 'Anterior</button>' : '') +
-      (i < T.steps.length - 1 ? '<button type="button" class="nx" data-tb="1">Siguiente' + ico('arrow-right') + '</button>' : '<a class="nx" href="' + D + 'demo/">Terminar' + ico('check') + '</a>') +
+      (i < T.steps.length - 1 ? '<button type="button" class="nx" data-tb="1">Siguiente' + ico('arrow-right') + '</button>' : '<a class="nx" href="' + D + 'presentacion/#portales">Terminar' + ico('check') + '</a>') +
       '<button type="button" data-tb="x" aria-label="Salir del recorrido">' + ico('x') + '<span class="sr">Salir</span></button></span><span class="tb-p" aria-hidden="true"><i style="width:' + ((i + 1) / T.steps.length * 100) + '%"></i></span>';
     document.body.appendChild(bar); document.body.classList.add('has-tour');
     document.addEventListener('keydown', function (e) {

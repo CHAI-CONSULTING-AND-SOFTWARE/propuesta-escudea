@@ -1,20 +1,25 @@
 (function () {
   var E = ESC, U = UI, $ = U.$, $$ = U.$$, esc = U.esc;
   /* simulador orientativo: supuestos generales de capacidad, sin precios */
-  var n = $('#sm-n'), s = $('#sm-s'), out = $('[data-sim-out]'), last = null;
+  var n = $('#sm-n'), s = $('#sm-s'), out = $('[data-sim-out]'), last = null, turno = 'm';
+  var MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'];
+  var mes = U.Sel($('[data-sm-mes]'), MESES.map(function (m, i) { return { v: i, t: m + ' 2027' }; }), { label: 'sm-m-l', onChange: function () { sim(); } }); mes.set(1, true);
+  $('[data-sm-turno]').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; turno = b.dataset.t; $$('[data-t]').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); sim(); });
   function sim() {
     var N = +n.value, Sd = +s.value, sv = $$('[data-sv] input:checked').map(function (c) { return c.value; });
     var vac = sv.filter(function (x) { return x !== 'Constancias por colaborador'; });
     $('[data-o-n]').textContent = N; $('[data-o-s]').textContent = Sd;
-    var perNurseDay = 70, part = .85, apps = Math.round(N * part) * Math.max(1, vac.length);
+    var perNurseDay = turno === 'c' ? 70 : 38, part = .85, apps = Math.round(N * part) * Math.max(1, vac.length);
     var nurses = Math.max(2 * Sd, Math.min(12, Math.ceil(apps / perNurseDay / Math.max(1, Sd * 1.5)) * Sd));
     var days = Math.max(Sd, Math.ceil(apps / (perNurseDay * nurses)));
-    last = { N: N, Sd: Sd, vac: vac, apps: apps, nurses: nurses, days: days, cons: sv.indexOf('Constancias por colaborador') > -1 };
+    last = { N: N, Sd: Sd, vac: vac, apps: apps, nurses: nurses, days: days, cons: sv.indexOf('Constancias por colaborador') > -1, mes: (mes.text() || 'Febrero 2027'), turno: { m: 'mañana (8:00–12:00)', t: 'tarde (1:00–5:00)', c: 'día completo (8:00–5:00)' }[turno] };
+    var cal = ''; for (var d = 0; d < Math.min(days, 10); d++) cal += '<li><b>Día ' + (d + 1) + '</b>' + (Sd > 1 ? 'Sede ' + (d % Sd + 1) : 'Sede principal') + ' · ' + last.turno + '</li>';
     out.innerHTML = '<h3>Planificación orientativa</h3><div class="sim-k">' +
       '<div><small>Participación estimada</small><b>' + Math.round(N * part) + '</b><span>colaboradores (85 %)</span></div>' +
       '<div><small>Aplicaciones</small><b>' + apps + '</b><span>' + (vac.length ? esc(vac.join(', ')) : 'Elige al menos una vacuna') + '</span></div>' +
       '<div><small>Enfermeras</small><b>' + nurses + '</b><span>en total</span></div>' +
       '<div><small>Duración</small><b>' + days + (days === 1 ? ' día' : ' días') + '</b><span>' + Sd + (Sd === 1 ? ' sede' : ' sedes') + '</span></div></div>' +
+      '<p class="sim-when">' + U.ico('calendar') + 'Propuesta para <b>' + esc(last.mes) + '</b>, turno de ' + esc(last.turno) + '. Fechas exactas por confirmar con Escudea.</p><ol class="sim-cal">' + cal + (days > 10 ? '<li>… y ' + (days - 10) + ' días más</li>' : '') + '</ol>' +
       '<ul class="chk"><li>' + U.ico('check') + 'Inscripción previa de colaboradores</li>' + (last.cons ? '<li>' + U.ico('check') + 'Constancias autorizadas por colaborador</li>' : '') + '<li>' + U.ico('check') + 'Informe de participación agregada</li></ul>' +
       '<button type="button" class="btn btn-lime" data-sim-go>' + U.ico('file') + 'Solicitar esta jornada</button>';
   }
@@ -23,10 +28,10 @@
   out.addEventListener('click', function (e) {
     if (!e.target.closest('[data-sim-go]')) return;
     var b = $('[data-sim-sum]'); b.hidden = false;
-    b.innerHTML = '<b>Tu simulación</b>' + last.N + ' colaboradores · ' + last.Sd + (last.Sd === 1 ? ' sede' : ' sedes') + ' · ' + esc(last.vac.join(', ') || 'Por definir') + ' · ' + last.days + (last.days === 1 ? ' día' : ' días');
+    b.innerHTML = '<b>Tu planificación</b>' + esc(last.mes) + ' · ' + last.N + ' colaboradores · ' + last.Sd + (last.Sd === 1 ? ' sede' : ' sedes') + ' · ' + esc(last.vac.join(', ') || 'Por definir') + ' · ' + last.days + (last.days === 1 ? ' día' : ' días');
     var sizes = [[25, '1-25'], [100, '26-100'], [300, '101-300'], [1000, '301-1000'], [1e9, '1000+']];
     ns.set(sizes.find(function (z) { return last.N <= z[0]; })[1], true);
-    $('#bf-t').value = 'Simulación: ' + last.N + ' colaboradores, ' + last.Sd + ' sede(s), ' + (last.vac.join(', ') || 'vacunas por definir') + '.';
+    $('#bf-t').value = 'Planificación: ' + last.mes + ', turno de ' + last.turno + ', ' + last.N + ' colaboradores, ' + last.Sd + ' sede(s), ' + (last.vac.join(', ') || 'vacunas por definir') + '.';
     document.getElementById('propuesta').scrollIntoView({ behavior: U.reduce ? 'auto' : 'smooth', block: 'start' });
     setTimeout(function () { $('#bf-e').focus({ preventScroll: true }); }, 400);
   });

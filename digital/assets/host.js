@@ -48,8 +48,9 @@
   });
   if (voice) $('span', vb).textContent = 'Voz activada';
   if (canSpeak && speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = function () {};
-  /* una vez por sesión */
-  if (sessionStorage.getItem('esc_hola')) { host.classList.add('done', 'l1', 'l2'); msg.textContent = L1 + ' ' + L2; }
+  /* una vez por sesión (en la vista previa de la presentación no cuenta) */
+  var embedded = window.self !== window.top;
+  if (embedded || sessionStorage.getItem('esc_hola')) { host.classList.add('done', 'l1', 'l2'); msg.textContent = L1 + ' ' + L2; }
   else {
     /* el saludo empieza cuando Estela está a la vista (en móvil queda debajo del texto) */
     var go = function () { sessionStorage.setItem('esc_hola', '1'); setTimeout(play, 250); };
